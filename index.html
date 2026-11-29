@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CaptainLocalAI — 100% On-Device Private AI Copilot for Mac</title>
+  <meta name="description" content="Run local LLMs natively on Apple Silicon. Zero cloud, zero subscriptions ($14.99 one-time), local RAG, semantic file organizer, meeting minutes, and remote Mac bridge." />
+  <link rel="icon" type="image/png" href="512.png" />
+  <style>
+    :root {
+      --bg-ice: #f3f7fc;
+      --bg-white: #ffffff;
+      --navy-deep: #0b192c;
+      --navy-mid: #162b49;
+      --blue-primary: #1d63dc;
+      --blue-bright: #3b82f6;
+      --cyan-accent: #0ea5e9;
+      --teal-badge: #0d9488;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-cool: #dbe7f5;
+      --shadow-soft: 0 12px 32px rgba(15, 23, 42, 0.07);
+      --shadow-card: 0 6px 20px rgba(29, 99, 220, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-ice);
+      color: var(--text-main);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(243, 247, 252, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-cool);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.18rem;
+      color: var(--navy-deep);
+    }
+
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--blue-primary);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--blue-primary), var(--cyan-accent));
+      color: #ffffff;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(29, 99, 220, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(29, 99, 220, 0.34);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-white);
+      color: var(--navy-deep);
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border-cool);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue-bright);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 72px 0 56px;
+      background: radial-gradient(circle at 80% 10%, rgba(59, 130, 246, 0.14), transparent 55%),
+                  radial-gradient(circle at 15% 85%, rgba(14, 165, 233, 0.12), transparent 50%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #e0edff;
+      color: var(--blue-primary);
+    }
+
+    .pill.ios-review {
+      background: #e0f7f4;
+      color: var(--teal-badge);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.2vw, 3.25rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy-deep);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--blue-primary), var(--cyan-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p.lead {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 600px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-note {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Crew Greeting Card in Hero */
+    .crew-hero-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-cool);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .crew-pair {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+
+    .crew-avatar-box {
+      text-align: center;
+    }
+
+    .crew-avatar-box img {
+      width: 96px;
+      height: 96px;
+      object-fit: contain;
+      background: #f8fbff;
+      border: 2px solid var(--border-cool);
+      border-radius: 50%;
+      padding: 8px;
+    }
+
+    .crew-avatar-box span {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+    }
+
+    .speech-bubble {
+      background: #f1f7ff;
+      border-left: 4px solid var(--blue-primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      color: var(--navy-deep);
+      margin-bottom: 12px;
+    }
+
+    .speech-bubble.meowlin {
+      background: #f0faff;
+      border-left-color: var(--cyan-accent);
+      margin-bottom: 0;
+    }
+
+    /* Section Headers */
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 48px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue-primary);
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 12px;
+      letter-spacing: -0.015em;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Showcase Cards with Screenshots */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .showcase-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-cool);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .showcase-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-bottom: 1px solid var(--border-cool);
+      background: #e2e8f0;
+    }
+
+    .showcase-body {
+      padding: 24px;
+      flex: 1;
+    }
+
+    .badge-version {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: #e0edff;
+      color: var(--blue-primary);
+      margin-bottom: 10px;
+    }
+
+    .showcase-body h3 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 8px;
+    }
+
+    .showcase-body p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Complete Feature Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-cool);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e0edff, #e0f7ff);
+      color: var(--blue-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 14px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Remote Mac & Cross-Platform Banner */
+    .ecosystem-box {
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid));
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .ecosystem-box h2 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .ecosystem-box p {
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+    }
+
+    .eco-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .eco-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: #e2e8f0;
+    }
+
+    .eco-status-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .eco-status-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      color: #7dd3fc;
+    }
+
+    /* Pricing & Independence Section */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .pricing-visual, .manifesto-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-cool);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .pricing-visual img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border-cool);
+      margin-bottom: 16px;
+    }
+
+    .manifesto-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--blue-primary);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .manifesto-card h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 14px;
+    }
+
+    .manifesto-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    details.faq-item {
+      background: var(--bg-white);
+      border: 1px solid var(--border-cool);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    details.faq-item summary {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--navy-deep);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--blue-primary);
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+
+    details.faq-item .faq-answer {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-cool);
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    details.faq-item .faq-answer p + p {
+      margin-top: 10px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-deep);
+      color: #94a3b8;
+      padding: 48px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .showcase-grid,
+      .ecosystem-box,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="512.png" alt="CaptainLocalAI Logo" />
+        <span>CaptainLocalAI</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#showcase">Workflows</a>
+        <a href="#features">All Features</a>
+        <a href="#remote">Mac Bridge & iOS</a>
+        <a href="#independence">Why $14.99</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn-primary">
+        Mac App Store
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill-row">
+          <span class="pill">v2.2 Released · Apple Silicon Native (MLX)</span>
+          <span class="pill ios-review">📱 iPhone & iPad App — In App Store Review</span>
+        </div>
+        <h1>Your Private, <span>100% On-Device</span> AI Workspace for Mac.</h1>
+        <p class="lead">
+          No cloud uploads. No monthly subscriptions. Run powerful open-weight LLMs and Vision models directly on your Mac's unified memory—complete with local document RAG, smart file placement, meeting minutes, and remote Mac-to-Mac/iOS bridging.
+        </p>
+        <div class="hero-cta">
+          <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn-primary">
+            Download on Mac App Store ($14.99)
+          </a>
+          <a href="#faq" class="btn-secondary">
+            Read Honest Local AI Q&A
+          </a>
+        </div>
+        <p class="hero-note">
+          One-time purchase · Supports 7 languages · Runs on Apple Silicon Macs (8GB minimum, 16GB–24GB+ recommended).
+        </p>
+      </div>
+
+      <!-- Johnny & Meowlin Friendly Intro Card -->
+      <div class="crew-hero-card">
+        <div class="crew-pair">
+          <div class="crew-avatar-box">
+            <img src="Johnny.png" alt="Captain Johnny" />
+            <span>Johnny ☕️</span>
+          </div>
+          <div class="crew-avatar-box">
+            <img src="Meowlin.png" alt="Meowlin" />
+            <span>Meowlin 💅</span>
+          </div>
+        </div>
+        <div class="speech-bubble">
+          <strong>Johnny:</strong> “New to local LLMs? Relax. CaptainLocalAI checks your Mac's RAM automatically, downloads the right MLX model in one click, and keeps every confidential file strictly on your machine.”
+        </div>
+        <div class="speech-bubble meowlin">
+          <strong>Meowlin:</strong> “Need a quick break between coding or studying? Open <em>Crew Talk</em> to chat, practice English conversation, or play 3-choice trivia with us—100% offline!”
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visual Workflows Showcase -->
+  <section id="showcase">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Real Everyday Productivity</span>
+        <h2>Built for Actual Work—Not Just a Blank Chat Box</h2>
+        <p>CaptainLocalAI connects directly to your local files, audio recordings, and folders without sending a single byte to external AI servers.</p>
+      </div>
+
+      <div class="showcase-grid">
+        <div class="showcase-card">
+          <img src="14.jpg" alt="Notebook and Two-Stage Workspace RAG" />
+          <div class="showcase-body">
+            <span class="badge-version">v2.2 Upgraded · Two-Stage RAG</span>
+            <h3>Chat with Your Docs: Notebook & Workspace Search</h3>
+            <p>
+              Pin PDFs, Word, Excel, or PowerPoint files into a chat Notebook for instant page-captured answers, or search across authorized Mac folders using our two-stage BM25 + Hybrid Cosine Similarity engine.
+            </p>
+          </div>
+        </div>
+
+        <div class="showcase-card">
+          <img src="10.jpg" alt="Semantic File Organization Powered by Local AI" />
+          <div class="showcase-body">
+            <span class="badge-version">v2.2 New · Smart Home Placement</span>
+            <h3>Semantic File Organizer with Sanctuary Guardrails</h3>
+            <p>
+              Automatically route messy Desktop or Downloads files into matching existing folders across your Mac—or group leftovers cleanly. Includes project guardrails (<code>.xcodeproj</code>, <code>.git</code>, <code>.exe</code>), checkboxes, Move/Copy toggle, and 1-click Undo.
+            </p>
+          </div>
+        </div>
+
+        <div class="showcase-card">
+          <img src="6.jpg" alt="Meeting Minutes Studio" />
+          <div class="showcase-body">
+            <span class="badge-version">On-Device Speech + Office Injection</span>
+            <h3>Meeting Minutes Studio (Word, Excel & Markdown)</h3>
+            <p>
+              Record live meetings or import audio/video/text transcripts. CaptainLocalAI transcribes locally and injects structured agendas, decisions, and action items straight into formatted <code>.docx</code>, <code>.xlsx</code>, or custom company templates.
+            </p>
+          </div>
+        </div>
+
+        <div class="showcase-card">
+          <img src="2.jpg" alt="Automated Work Reports from File Diffs" />
+          <div class="showcase-body">
+            <span class="badge-version">Spotlight + Line-Level Diff Engine</span>
+            <h3>Auto-Generate Daily, Weekly & Monthly Work Reports</h3>
+            <p>
+              Tracks modified source code and documents across your workspaces, compares line-level snapshots, ignores untouched downloads, and compiles structured activity reports in Word, Excel, or Text.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-width All-in-One Copilot Showcase -->
+      <div class="showcase-card" style="margin-top: 28px;">
+        <img src="23.jpg" alt="All-in-One Local Copilot" style="aspect-ratio: 16 / 8.5;" />
+        <div class="showcase-body">
+          <span class="badge-version">Menu Bar + Full Window + Crew Talk</span>
+          <h3>Your All-in-One Local Copilot for Deep Work & Coffee Breaks</h3>
+          <p>
+            Summon CaptainLocalAI instantly from your macOS Menu Bar or expand into a full multi-session workspace. Toggle Chain-of-Thought reasoning, hardened cookie-free Web Search, 4x auto-chunking for huge files, or switch to Crew Talk for voice roleplay and trivia.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Feature Matrix -->
+  <section id="features" style="background: var(--bg-white); border-top: 1px solid var(--border-cool); border-bottom: 1px solid var(--border-cool);">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Complete Feature Set</span>
+        <h2>Everything Included in One App</h2>
+        <p>Every tool is engineered natively in Swift & Apple's MLX framework for maximum efficiency on Apple Silicon.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <h3>RAM-Aware Auto Model Setup</h3>
+          <p>Automatically detects your Mac's unified memory (8GB to 128GB+) and downloads curated Qwen 3.5, Gemma 4, DeepSeek-R1, or MiniCPM MLX weights in one click.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📦</div>
+          <h3>Bring Your Own MLX Model (BYOM)</h3>
+          <p>Already downloaded MLX models from Hugging Face? Import any local MLX folder containing <code>config.json</code> and <code>.safetensors</code> straight into Settings.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🧩</div>
+          <h3>4x Context Auto-Chunking</h3>
+          <p>Need to refactor a massive source file or analyze a long PDF up to 4x beyond single-pass context limits? CaptainLocalAI splits and synthesizes it via Map-Reduce.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📂</div>
+          <h3>Two-Stage Workspace RAG</h3>
+          <p>Combines IDF-weighted BM25 with Top-5 Hybrid Cosine Similarity (NLTokenizer + NLEmbedding) and relative score cutoffs to eliminate irrelevant file noise.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Smart Organizer & Guardrails</h3>
+          <p>Routes files to existing folders or clean semantic subfolders while protecting code repos (<code>.xcodeproj</code>, <code>.git</code>) and user-blacklisted paths, with 1-click Undo.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <h3>Hardened Private Web Search</h3>
+          <p>Optional live web search runs over ephemeral, zero-cookie sessions with HTTPS/SSRF guards and prompt-injection isolation tags.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎙️</div>
+          <h3>Offline Meeting Minutes</h3>
+          <p>Transcribes live microphone input or imported audio/video files on-device and exports formatted Word, Excel, or Markdown minutes.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Diff-Based Work Logs</h3>
+          <p>Generates daily, weekly, monthly, or custom-range progress reports from real file edits—supporting custom <code>.docx</code> and <code>.xlsx</code> tag templates.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🚀</div>
+          <h3>Crew Talk & 7 Languages</h3>
+          <p>Voice-enabled chat, 3-choice trivia, and English conversation practice with Johnny & Meowlin. Fully localized in EN, JA, ZH-Hans, ZH-Hant, KO, FR, and DE.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Remote Mac Bridge & iOS Ecosystem -->
+  <section id="remote">
+    <div class="container">
+      <div class="ecosystem-box">
+        <div>
+          <span class="section-tag" style="color: #7dd3fc;">Local Bridge Server & VPN Mesh</span>
+          <h2>Turn Your High-Spec Mac into a Private AI Server</h2>
+          <p>
+            Have a powerful Mac Studio or MacBook Pro at home or the office, and a lighter MacBook Air on the go? Connect Mac-to-Mac over local Wi-Fi—or securely from anywhere in the world via private mesh VPNs like Tailscale.
+          </p>
+          <ul class="eco-list">
+            <li><span>⚡</span><span><strong>Mac-to-Mac Remote Inference:</strong> Offload heavy 32B–122B parameter models from your laptop to your desktop Mac while keeping local Workspace RAG active.</span></li>
+            <li><span>🔒</span><span><strong>VPN-Ready & Device-Approved:</strong> Built-in Tailscale CGNAT (<code>100.x.x.x</code>) filtering, custom passkeys, and one-time host approval alerts.</span></li>
+            <li><span>📱</span><span><strong>iPhone & iPad Companion (In App Store Review):</strong> Our universal iOS/iPadOS version—featuring on-device lightweight MLX models AND QR-code pairing to your Mac server—is currently in Apple App Store review!</span></li>
+          </ul>
+        </div>
+
+        <div class="eco-status-card">
+          <h4>📡 Cross-Device Architecture</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 12px;">
+            <strong>1. Standalone Mode:</strong> Run MLX models directly on your MacBook, iPhone, or iPad with zero internet required.
+          </p>
+          <p style="font-size: 0.9rem; margin-bottom: 12px;">
+            <strong>2. Mac-to-Mac Bridge:</strong> Connect a MacBook Air to a Mac Studio over LAN or Tailscale VPN to run massive models remotely.
+          </p>
+          <p style="font-size: 0.9rem; margin-bottom: 0; color: #7dd3fc;">
+            <strong>3. iOS / iPadOS App (Coming Soon):</strong> Currently submitted to Apple for review. Scan a QR code on your Mac to pair in seconds.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing & Independent Manifesto -->
+  <section id="independence" style="background: var(--bg-white); border-top: 1px solid var(--border-cool); border-bottom: 1px solid var(--border-cool);">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Transparent Pricing & Independence</span>
+        <h2>$14.99 Once. Zero VCs. Zero Big-Tech Ties.</h2>
+        <p>Why CaptainLocalAI is priced fairly—and why it will never sell your data or pivot to a subscription trap.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-visual">
+          <img src="23.jpg" alt="CaptainLocalAI $14.99 One-Time vs $240/year Cloud AI" />
+          <p style="font-size: 0.92rem; color: var(--text-muted);">
+            Typical cloud AI subscriptions cost <strong>$20/month ($240/year)</strong>—and keep rising. CaptainLocalAI is a single <strong>$14.99</strong> purchase you own forever, with optional Tip Jar icons if you ever want to buy the developer a coffee.
+          </p>
+        </div>
+
+        <div class="manifesto-card">
+          <span class="manifesto-badge">100% Bootstrapped & Self-Funded</span>
+          <h3>No Investors. No Banks. No Big Tech Influence.</h3>
+          <p>
+            CaptainLocalAI is built <strong>100% independently by a solo developer</strong>—completely self-funded without venture capital, bank loans, or corporate backing from Big Tech (GAFAM).
+          </p>
+          <p>
+            Because there are no outside investors demanding hyper-growth metrics, recurring subscription quotas, or user telemetry harvesting, every single feature is designed, coded, and maintained firsthand with care.
+          </p>
+          <p style="margin-bottom: 0;">
+            Zero outsourcing, zero bloat, and zero divided loyalties: just honest software built for people who value digital sovereignty.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Honest Local LLM FAQ -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Honest Answers</span>
+        <h2>Frequently Asked Questions & Local AI Realities</h2>
+        <p>Straightforward answers to the most common doubts before buying a local AI app.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Isn't a local LLM weaker than frontier cloud AI like ChatGPT or Gemini?</summary>
+          <div class="faq-answer">
+            <p>
+              <strong>Honestly: for ultra-complex frontier reasoning across massive world knowledge, giant cloud clusters still hold an edge.</strong> However, open-weight models (such as Qwen 3.5, Gemma 4, and DeepSeek-R1) have improved dramatically—to the point where 4B–32B models running on Apple Silicon handle coding, summarization, document Q&A, translation, and writing with remarkable accuracy.
+            </p>
+            <p>
+              More importantly, cloud AI comes with real drawbacks: strict confidentiality risks when pasting proprietary code or client documents, rate limits, internet dependency, and recurring subscriptions ($240+/year) that are widely expected to keep increasing as cloud compute costs grow. Local AI gives you permanent, private capability with zero ongoing fees.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How is CaptainLocalAI different from free tools like Ollama or LM Studio?</summary>
+          <div class="faq-answer">
+            <p>
+              Ollama and LM Studio are fantastic developer runtimes for serving raw models—and you can even import MLX models into CaptainLocalAI. However, they are essentially model runners, not complete daily office suites.
+            </p>
+            <p>
+              <strong>CaptainLocalAI is a ready-to-use native Apple productivity workspace</strong> built on Apple's MLX engine: it automatically recommends and downloads models for your RAM, searches your Mac folders via two-stage BM25 + Cosine RAG, organizes messy folders with project guardrails and Undo, transcribes meetings directly into formatted Word/Excel templates, generates file-diff work reports, and includes a built-in Mac-to-Mac/iOS bridge server.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Since this is an indie solo-developer app, won't development suddenly stop?</summary>
+          <div class="faq-answer">
+            <p>
+              That is a fair concern with any indie app—so judge by track record rather than promises. Since launch, CaptainLocalAI has already shipped <strong>over 10 App Store updates</strong>, growing steadily all the way to <strong>v2.2</strong> with major architectural upgrades like two-stage RAG, semantic file placement, 4x context chunking, and a companion iOS/iPadOS app currently in Apple review.
+            </p>
+            <p>
+              Because the app runs 100% on your hardware with zero server hosting bills for the developer, there is no risk of the app shutting down due to cloud API costs.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Why is it only a $14.99 one-time purchase? Is there a hidden catch?</summary>
+          <div class="faq-answer">
+            <p>
+              <strong>Zero catch, zero telemetry, and zero hidden subscriptions.</strong> The $14.99 price is possible because CaptainLocalAI is 100% self-funded—without VC investors, bank debt, or outsourced development agencies taking a cut—and because all AI inference runs on your own Mac's chip rather than expensive cloud GPUs.
+            </p>
+            <p>
+              Every line of code is written directly by the creator, keeping overhead near zero so the savings go straight to users.
+            </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>What Mac specifications do I need?</summary>
+          <div class="faq-answer">
+            <p>
+              CaptainLocalAI requires an <strong>Apple Silicon Mac (M1 / M2 / M3 / M4 or newer)</strong>. It runs on <strong>8GB RAM</strong> using lightweight models (like Qwen 3.5 2B or MiniCPM 5 2B), runs comfortably on <strong>16GB RAM</strong>, and unlocks larger 9B–122B models on <strong>24GB+ RAM</strong> (developed and optimized on M4 24GB).
+            </p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: #ffffff;">CaptainLocalAI</strong> · Built independently by Naoshi Maeda.
+      </div>
+      <div class="footer-links">
+        <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener">Mac App Store</a>
+        <a href="https://discord.gg/PJ9bGPBrsb" target="_blank" rel="noopener">Discord Community</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
