@@ -3,66 +3,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CaptainLocalAI — 100% On-Device Private AI Copilot for Mac</title>
-  <meta name="description" content="Run local LLMs natively on Apple Silicon. Zero cloud, zero subscriptions ($14.99 one-time), local RAG, semantic file organizer, meeting minutes, and remote Mac bridge." />
+  <title>CaptainLocalAI — Offline-First Workflow Automation & Private AI for Mac</title>
+  <meta name="description" content="Automate meeting minutes, diff-based work reports, document RAG search, and smart file organization 100% locally on Apple Silicon. Zero cloud uploads, $14.99 one-time purchase." />
   <link rel="icon" type="image/png" href="512.png" />
   <style>
     :root {
-      --bg-ice: #f3f7fc;
-      --bg-white: #ffffff;
-      --navy-deep: #0b192c;
-      --navy-mid: #162b49;
-      --blue-primary: #1d63dc;
-      --blue-bright: #3b82f6;
-      --cyan-accent: #0ea5e9;
-      --teal-badge: #0d9488;
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --border-cool: #dbe7f5;
-      --shadow-soft: 0 12px 32px rgba(15, 23, 42, 0.07);
-      --shadow-card: 0 6px 20px rgba(29, 99, 220, 0.08);
-      --radius-lg: 20px;
-      --radius-md: 14px;
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-dark: #090e1a;
+      --bg-dark-elevated: #11192c;
+      --ink-primary: #0f172a;
+      --ink-secondary: #475569;
+      --ink-tertiary: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+      --shadow-lg: 0 20px 50px -12px rgba(15, 23, 42, 0.12);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-ice);
-      color: var(--text-main);
-      line-height: 1.65;
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--ink-primary);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
 
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Navigation */
+    /* Subtle architectural grid background for hero */
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(243, 247, 252, 0.85);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-cool);
+      background: rgba(248, 250, 252, 0.82);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
     }
 
     .nav-inner {
@@ -70,446 +88,878 @@
       align-items: center;
       justify-content: space-between;
       height: 68px;
+      gap: 20px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-weight: 800;
-      font-size: 1.18rem;
-      color: var(--navy-deep);
+      gap: 11px;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
     }
 
     .brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 26px;
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--text-muted);
+      gap: 28px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .nav-links a {
+      transition: color 0.15s ease;
     }
 
     .nav-links a:hover {
-      color: var(--blue-primary);
+      color: var(--ink-primary);
+    }
+
+    .nav-links a.highlight-link {
+      color: var(--accent);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 20px;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
     }
 
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--blue-primary), var(--cyan-accent));
+      background: var(--ink-primary);
       color: #ffffff;
-      font-weight: 700;
-      padding: 12px 24px;
-      border-radius: 999px;
-      box-shadow: 0 8px 20px rgba(29, 99, 220, 0.25);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(29, 99, 220, 0.34);
+      background: #1e293b;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.22);
     }
 
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--bg-white);
-      color: var(--navy-deep);
-      font-weight: 700;
-      padding: 12px 24px;
-      border-radius: 999px;
-      border: 1px solid var(--border-cool);
-      transition: border-color 0.18s ease, transform 0.18s ease;
+    .btn-accent {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
     }
 
-    .btn-secondary:hover {
-      border-color: var(--blue-bright);
-      transform: translateY(-2px);
+    .btn-accent:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
     }
 
-    /* Hero Section */
+    .btn-ghost {
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink-primary);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
     .hero {
-      padding: 72px 0 56px;
-      background: radial-gradient(circle at 80% 10%, rgba(59, 130, 246, 0.14), transparent 55%),
-                  radial-gradient(circle at 15% 85%, rgba(14, 165, 233, 0.12), transparent 50%);
+      padding: 76px 0 84px;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 65% 55% at 75% 15%, rgba(37, 99, 235, 0.09), transparent 70%),
+                  radial-gradient(ellipse 50% 45% at 15% 85%, rgba(5, 150, 105, 0.06), transparent 65%);
+      pointer-events: none;
     }
 
     .hero-grid {
+      position: relative;
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 44px;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 48px;
       align-items: center;
     }
 
-    .pill-row {
-      display: flex;
+    .status-strip {
+      display: inline-flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 10px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
-    .pill {
+    .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 6px 14px;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: #e0edff;
-      color: var(--blue-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      box-shadow: var(--shadow-sm);
     }
 
-    .pill.ios-review {
-      background: #e0f7f4;
-      color: var(--teal-badge);
+    .status-badge.live {
+      background: var(--emerald-soft);
+      border-color: rgba(5, 150, 105, 0.25);
+      color: var(--emerald);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      position: relative;
+    }
+
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid var(--emerald);
+      animation: pulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.7); opacity: 0.85; }
+      80%, 100% { transform: scale(2.1); opacity: 0; }
     }
 
     .hero h1 {
-      font-size: clamp(2.2rem, 4.2vw, 3.25rem);
-      line-height: 1.15;
+      font-size: clamp(2.35rem, 4.3vw, 3.45rem);
+      line-height: 1.08;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--navy-deep);
-      margin-bottom: 18px;
+      letter-spacing: -0.035em;
+      color: var(--ink-primary);
+      margin-bottom: 20px;
     }
 
-    .hero h1 span {
-      background: linear-gradient(135deg, var(--blue-primary), var(--cyan-accent));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .hero h1 .underline-accent {
+      color: var(--accent);
+      position: relative;
     }
 
     .hero p.lead {
-      font-size: 1.12rem;
-      color: var(--text-muted);
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      max-width: 560px;
       margin-bottom: 28px;
-      max-width: 600px;
+      line-height: 1.65;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 18px;
+      gap: 12px;
+      margin-bottom: 22px;
     }
 
-    .hero-note {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    /* Crew Greeting Card in Hero */
-    .crew-hero-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-cool);
-      border-radius: var(--radius-lg);
-      padding: 26px;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .crew-pair {
+    .hero-specs {
       display: flex;
-      justify-content: center;
-      gap: 24px;
-      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.82rem;
+      color: var(--ink-tertiary);
+      font-family: var(--font-mono);
     }
 
-    .crew-avatar-box {
-      text-align: center;
+    .hero-specs span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .crew-avatar-box img {
-      width: 96px;
-      height: 96px;
-      object-fit: contain;
-      background: #f8fbff;
-      border: 2px solid var(--border-cool);
-      border-radius: 50%;
-      padding: 8px;
-    }
-
-    .crew-avatar-box span {
-      display: block;
-      margin-top: 6px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--navy-deep);
-    }
-
-    .speech-bubble {
-      background: #f1f7ff;
-      border-left: 4px solid var(--blue-primary);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 0.92rem;
-      color: var(--navy-deep);
-      margin-bottom: 12px;
-    }
-
-    .speech-bubble.meowlin {
-      background: #f0faff;
-      border-left-color: var(--cyan-accent);
-      margin-bottom: 0;
-    }
-
-    /* Section Headers */
-    section {
-      padding: 72px 0;
-    }
-
-    .section-head {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 48px;
-    }
-
-    .section-tag {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--blue-primary);
-      margin-bottom: 8px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
-      font-weight: 800;
-      color: var(--navy-deep);
-      margin-bottom: 12px;
-      letter-spacing: -0.015em;
-    }
-
-    .section-head p {
-      color: var(--text-muted);
-      font-size: 1.02rem;
-    }
-
-    /* Showcase Cards with Screenshots */
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 28px;
-    }
-
-    .showcase-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-cool);
-      border-radius: var(--radius-lg);
+    /* Interactive Workflow Console (Right side of Hero) */
+    .console-card {
+      background: var(--bg-dark);
+      color: #f8fafc;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 28px 60px -15px rgba(9, 14, 26, 0.42);
       overflow: hidden;
-      box-shadow: var(--shadow-soft);
+    }
+
+    .console-top {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }
 
-    .showcase-card img {
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      object-fit: cover;
-      border-bottom: 1px solid var(--border-cool);
-      background: #e2e8f0;
+    .traffic-lights {
+      display: flex;
+      gap: 7px;
     }
 
-    .showcase-body {
-      padding: 24px;
-      flex: 1;
+    .traffic-lights i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
     }
 
-    .badge-version {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 6px;
-      background: #e0edff;
-      color: var(--blue-primary);
+    .telemetry-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .console-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 12px 14px 0;
+    }
+
+    .console-tab {
+      background: rgba(255, 255, 255, 0.04);
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 10px;
+      padding: 9px 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .console-tab:hover {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .console-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .console-body {
+      padding: 20px;
+    }
+
+    .pipeline-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 12px;
       margin-bottom: 10px;
     }
 
-    .showcase-body h3 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--navy-deep);
-      margin-bottom: 8px;
+    .pipeline-step:last-of-type {
+      margin-bottom: 14px;
     }
 
-    .showcase-body p {
-      font-size: 0.95rem;
-      color: var(--text-muted);
+    .step-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(59, 130, 246, 0.18);
+      color: #93c5fd;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
-    /* Complete Feature Grid */
-    .feature-grid {
+    .step-tag.out {
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+
+    .step-text {
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      line-height: 1.45;
+    }
+
+    .step-text code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #7dd3fc;
+      background: rgba(14, 165, 233, 0.12);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .console-metrics {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
     }
 
-    .feature-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-cool);
-      border-radius: var(--radius-md);
-      padding: 24px;
-      box-shadow: var(--shadow-card);
+    .metric-box {
+      background: rgba(15, 23, 42, 0.65);
+      border-radius: 10px;
+      padding: 10px 12px;
     }
 
-    .feature-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #e0edff, #e0f7ff);
-      color: var(--blue-primary);
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      text-transform: uppercase;
+      color: #64748b;
+      letter-spacing: 0.04em;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-top: 2px;
+    }
+
+    .metric-val.green { color: #34d399; }
+
+    /* Trust / Proof Bar */
+    .proof-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 22px 0;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .proof-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .proof-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      color: var(--ink-primary);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .proof-item strong {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+    }
+
+    .proof-item span {
+      font-size: 0.78rem;
+      color: var(--ink-tertiary);
+    }
+
+    /* Section Base */
+    section {
+      padding: 88px 0;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 48px;
+    }
+
+    .section-head.center {
+      text-align: center;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink-primary);
       margin-bottom: 14px;
     }
 
-    .feature-card h3 {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--navy-deep);
-      margin-bottom: 8px;
+    .section-head p {
+      font-size: 1.02rem;
+      color: var(--ink-secondary);
     }
 
-    .feature-card p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    /* Remote Mac & Cross-Platform Banner */
-    .ecosystem-box {
-      background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid));
-      color: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 44px;
+    /* Workflow Showcase (Alternating Editorial Rows) */
+    .workflow-list {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+    }
+
+    .workflow-row {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 36px;
       align-items: center;
-      box-shadow: var(--shadow-soft);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .ecosystem-box h2 {
-      font-size: 1.9rem;
-      font-weight: 800;
+    .workflow-row:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .workflow-row.reverse {
+      grid-template-columns: 0.85fr 1.15fr;
+    }
+
+    .workflow-row.reverse .workflow-media {
+      order: 2;
+    }
+
+    .workflow-media {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #e2e8f0;
+    }
+
+    .workflow-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .workflow-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
       margin-bottom: 14px;
     }
 
-    .ecosystem-box p {
-      color: #cbd5e1;
-      margin-bottom: 18px;
-      font-size: 0.98rem;
+    .workflow-content h3 {
+      font-size: 1.48rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--ink-primary);
     }
 
-    .eco-list {
+    .workflow-content p {
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    .check-list {
       list-style: none;
       display: grid;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .eco-list li {
+    .check-list li {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
-      font-size: 0.94rem;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+    }
+
+    .check-list svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--emerald);
+    }
+
+    /* Use-Case Teaser Banner (Bridge to use-cases.html) */
+    .persona-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+      color: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      margin-top: 40px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .persona-banner::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.25), transparent 70%);
+      right: -80px;
+      top: -80px;
+      pointer-events: none;
+    }
+
+    .persona-banner h3 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .persona-banner p {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+    }
+
+    .persona-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .persona-chip {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #e2e8f0;
     }
 
-    .eco-status-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius-md);
-      padding: 24px;
+    .crew-mini-panel {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 22px;
+      position: relative;
+      z-index: 1;
     }
 
-    .eco-status-card h4 {
-      font-size: 1.05rem;
-      margin-bottom: 12px;
+    .crew-mini-avatars {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .crew-mini-avatars img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 4px;
+      object-fit: contain;
+    }
+
+    .crew-mini-panel blockquote {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      line-height: 1.55;
+      border-left: 3px solid #60a5fa;
+      padding-left: 12px;
+    }
+
+    /* Bento Grid for Technical Architecture */
+    .bento-section {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+    }
+
+    .bento-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .bento-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .bento-span-4 { grid-column: span 4; }
+    .bento-span-3 { grid-column: span 3; }
+    .bento-span-2 { grid-column: span 2; }
+    .bento-span-6 { grid-column: span 6; }
+
+    .bento-card.dark {
+      background: var(--bg-dark);
+      color: #f8fafc;
+      border-color: rgba(148, 163, 184, 0.2);
+    }
+
+    .bento-card.dark p { color: #cbd5e1; }
+
+    .bento-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .bento-card.dark .bento-icon {
+      background: rgba(59, 130, 246, 0.16);
+      border-color: rgba(96, 165, 250, 0.28);
+      color: #93c5fd;
+    }
+
+    .bento-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+
+    .bento-card p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .bento-card code {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .bento-card.dark code {
+      background: rgba(255, 255, 255, 0.1);
       color: #7dd3fc;
     }
 
-    /* Pricing & Independence Section */
+    /* Full-width Copilot Screenshot Card */
+    .copilot-frame {
+      margin-top: 24px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .copilot-frame img {
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .copilot-caption {
+      padding: 22px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Pricing & Independent Governance */
     .pricing-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.05fr 0.95fr;
       gap: 28px;
       align-items: stretch;
     }
 
-    .pricing-visual, .manifesto-card {
-      background: var(--bg-white);
-      border: 1px solid var(--border-cool);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-soft);
+    .pricing-card, .governance-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .pricing-visual img {
+    .pricing-card img {
       width: 100%;
       border-radius: 12px;
-      border: 1px solid var(--border-cool);
-      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
     }
 
-    .manifesto-badge {
-      display: inline-block;
-      background: #dbeafe;
-      color: var(--blue-primary);
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .price-big {
+      font-size: 2.5rem;
       font-weight: 800;
-      font-size: 0.78rem;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
     }
 
-    .manifesto-card h3 {
+    .price-sub {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+
+    .governance-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .governance-card h3 {
       font-size: 1.45rem;
       font-weight: 800;
-      color: var(--navy-deep);
+      letter-spacing: -0.02em;
       margin-bottom: 14px;
     }
 
-    .manifesto-card p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
+    .governance-card p {
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
       margin-bottom: 14px;
     }
 
-    /* FAQ Accordion */
+    .principle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .principle-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .principle-item strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+      color: var(--ink-primary);
+    }
+
+    .principle-item span {
+      font-size: 0.78rem;
+      color: var(--ink-tertiary);
+    }
+
+    /* FAQ */
     .faq-list {
-      max-width: 860px;
+      max-width: 840px;
       margin: 0 auto;
       display: grid;
-      gap: 14px;
+      gap: 12px;
     }
 
     details.faq-item {
-      background: var(--bg-white);
-      border: 1px solid var(--border-cool);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 20px 24px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.15s ease;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
     }
 
     details.faq-item summary {
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: var(--navy-deep);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink-primary);
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -518,40 +968,35 @@
       gap: 16px;
     }
 
-    details.faq-item summary::-webkit-details-marker {
-      display: none;
-    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
 
     details.faq-item summary::after {
       content: "+";
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--blue-primary);
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      color: var(--accent);
       flex-shrink: 0;
     }
 
-    details.faq-item[open] summary::after {
-      content: "−";
-    }
+    details.faq-item[open] summary::after { content: "−"; }
 
     details.faq-item .faq-answer {
       margin-top: 14px;
       padding-top: 14px;
-      border-top: 1px solid var(--border-cool);
-      color: var(--text-muted);
-      font-size: 0.96rem;
+      border-top: 1px solid var(--border);
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
     }
 
-    details.faq-item .faq-answer p + p {
-      margin-top: 10px;
-    }
+    details.faq-item .faq-answer p + p { margin-top: 10px; }
 
     /* Footer */
     footer {
-      background: var(--navy-deep);
+      background: var(--bg-dark);
       color: #94a3b8;
-      padding: 48px 0;
-      font-size: 0.9rem;
+      padding: 52px 0;
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
     }
 
     .footer-inner {
@@ -565,373 +1010,556 @@
     .footer-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 22px;
+      gap: 24px;
     }
 
-    .footer-links a:hover {
-      color: #ffffff;
-    }
+    .footer-links a:hover { color: #ffffff; }
 
     /* Responsive */
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .hero-grid,
-      .showcase-grid,
-      .ecosystem-box,
+      .workflow-row,
+      .workflow-row.reverse,
+      .persona-banner,
       .pricing-grid {
         grid-template-columns: 1fr;
       }
-
-      .feature-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .nav-links {
-        display: none;
-      }
+      .workflow-row.reverse .workflow-media { order: 0; }
+      .proof-grid { grid-template-columns: repeat(2, 1fr); }
+      .bento-span-4, .bento-span-3, .bento-span-2 { grid-column: span 6; }
+      .nav-links { display: none; }
     }
 
     @media (max-width: 600px) {
-      .feature-grid {
-        grid-template-columns: 1fr;
-      }
+      .proof-grid, .principle-grid, .console-tabs { grid-template-columns: 1fr 1fr; }
+      .console-metrics { grid-template-columns: 1fr; }
+      .persona-banner { padding: 28px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Navigation -->
   <header>
     <div class="container nav-inner">
-      <a href="#" class="brand">
+      <a href="index.html" class="brand">
         <img src="512.png" alt="CaptainLocalAI Logo" />
         <span>CaptainLocalAI</span>
       </a>
       <nav class="nav-links">
-        <a href="#showcase">Workflows</a>
-        <a href="#features">All Features</a>
-        <a href="#remote">Mac Bridge & iOS</a>
-        <a href="#independence">Why $14.99</a>
+        <a href="#workflows">Automations</a>
+        <a href="#architecture">Architecture</a>
+        <a href="use-cases.html" class="highlight-link">
+          Who It's For
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn-primary">
-        Mac App Store
-      </a>
+      <div class="nav-actions">
+        <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn btn-primary">
+          Mac App Store · $14.99
+        </a>
+      </div>
     </div>
   </header>
 
   <!-- Hero -->
-  <section class="hero">
+  <section class="hero grid-bg">
     <div class="container hero-grid">
       <div>
-        <div class="pill-row">
-          <span class="pill">v2.2 Released · Apple Silicon Native (MLX)</span>
-          <span class="pill ios-review">📱 iPhone & iPad App — In App Store Review</span>
+        <div class="status-strip">
+          <span class="status-badge live">
+            <span class="pulse-dot"></span>
+            v2.3 · Redesigned UI & Local RAG
+          </span>
+          <span class="status-badge">iOS / iPadOS Companion in Apple Review</span>
         </div>
-        <h1>Your Private, <span>100% On-Device</span> AI Workspace for Mac.</h1>
+
+        <h1>
+          Automate Real Office Work.<br />
+          Keep <span class="underline-accent">Every Byte</span> on Your Mac.
+        </h1>
+
         <p class="lead">
-          No cloud uploads. No monthly subscriptions. Run powerful open-weight LLMs and Vision models directly on your Mac's unified memory—complete with local document RAG, smart file placement, meeting minutes, and remote Mac-to-Mac/iOS bridging.
+          CaptainLocalAI is not just another chat window. It is a native Apple Silicon workflow suite that turns meetings into Word/Excel minutes, compiles work reports from file diffs, searches confidential folders via local RAG, and organizes messy directories—with zero cloud uploads and zero monthly fees.
         </p>
+
         <div class="hero-cta">
-          <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn-primary">
+          <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn btn-accent">
             Download on Mac App Store ($14.99)
           </a>
-          <a href="#faq" class="btn-secondary">
-            Read Honest Local AI Q&A
+          <a href="use-cases.html" class="btn btn-ghost">
+            Explore Real-World Use Cases →
           </a>
         </div>
-        <p class="hero-note">
-          One-time purchase · Supports 7 languages · Runs on Apple Silicon Macs (8GB minimum, 16GB–24GB+ recommended).
-        </p>
+
+        <div class="hero-specs">
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Air-Gap Capable
+          </span>
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+            Apple Silicon (MLX)
+          </span>
+          <span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            7 Languages
+          </span>
+        </div>
       </div>
 
-      <!-- Johnny & Meowlin Friendly Intro Card -->
-      <div class="crew-hero-card">
-        <div class="crew-pair">
-          <div class="crew-avatar-box">
-            <img src="Johnny.png" alt="Captain Johnny" />
-            <span>Johnny ☕️</span>
+      <!-- Interactive Local Automation Console -->
+      <div class="console-card">
+        <div class="console-top">
+          <div class="traffic-lights">
+            <i style="background:#ef4444"></i>
+            <i style="background:#f59e0b"></i>
+            <i style="background:#10b981"></i>
           </div>
-          <div class="crew-avatar-box">
-            <img src="Meowlin.png" alt="Meowlin" />
-            <span>Meowlin 💅</span>
+          <div class="telemetry-pill">
+            <span class="pulse-dot"></span>
+            0 BYTES SENT TO CLOUD
           </div>
         </div>
-        <div class="speech-bubble">
-          <strong>Johnny:</strong> “New to local LLMs? Relax. CaptainLocalAI checks your Mac's RAM automatically, downloads the right MLX model in one click, and keeps every confidential file strictly on your machine.”
+
+        <div class="console-tabs" role="tablist" aria-label="Workflow Preview">
+          <button class="console-tab active" data-tab="minutes">Minutes</button>
+          <button class="console-tab" data-tab="reports">Work Log</button>
+          <button class="console-tab" data-tab="rag">Docs RAG</button>
+          <button class="console-tab" data-tab="organizer">Organizer</button>
         </div>
-        <div class="speech-bubble meowlin">
-          <strong>Meowlin:</strong> “Need a quick break between coding or studying? Open <em>Crew Talk</em> to chat, practice English conversation, or play 3-choice trivia with us—100% offline!”
+
+        <div class="console-body" id="console-body">
+          <!-- Populated dynamically via script below, with default HTML fallback -->
+          <div class="pipeline-step">
+            <span class="step-tag">INPUT</span>
+            <div class="step-text">Live mic audio or imported <code>.m4a</code> / <code>.mp4</code> meeting recording (on-device Apple Speech).</div>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-tag">LOCAL MLX</span>
+            <div class="step-text">Extracts agenda, decisions, owners, and deadlines using your Mac's unified memory.</div>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-tag out">OUTPUT</span>
+            <div class="step-text">Injected directly into formatted <code>.docx</code>, <code>.xlsx</code>, or your company's custom template.</div>
+          </div>
+
+          <div class="console-metrics">
+            <div class="metric-box">
+              <div class="metric-label">Cloud Upload</div>
+              <div class="metric-val green">0 KB</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Export Format</div>
+              <div class="metric-val">Word / Excel</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Monthly Fee</div>
+              <div class="metric-val">$0 / mo</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Visual Workflows Showcase -->
-  <section id="showcase">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-tag">Real Everyday Productivity</span>
-        <h2>Built for Actual Work—Not Just a Blank Chat Box</h2>
-        <p>CaptainLocalAI connects directly to your local files, audio recordings, and folders without sending a single byte to external AI servers.</p>
-      </div>
-
-      <div class="showcase-grid">
-        <div class="showcase-card">
-          <img src="20.jpg" alt="Notebook and Two-Stage Workspace RAG" />
-          <div class="showcase-body">
-            <span class="badge-version">v2.2 Upgraded · Two-Stage RAG</span>
-            <h3>Chat with Your Docs: Notebook & Workspace Search</h3>
-            <p>
-              Pin PDFs, Word, Excel, or PowerPoint files into a chat Notebook for instant page-captured answers, or search across authorized Mac folders using our two-stage BM25 + Hybrid Cosine Similarity engine.
-            </p>
-          </div>
+  <!-- Proof Bar -->
+  <div class="proof-bar">
+    <div class="container proof-grid">
+      <div class="proof-item">
+        <div class="proof-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-
-        <div class="showcase-card">
-          <img src="15.jpg" alt="Smart File Placement Powered by Local RAG" />
-          <div class="showcase-body">
-            <span class="badge-version">v2.2 New · Smart Home Placement</span>
-            <h3>Semantic File Organizer with Sanctuary Guardrails</h3>
-            <p>
-              Automatically route messy Desktop or Downloads files into matching existing folders across your Mac—or group leftovers cleanly. Includes project guardrails (<code>.xcodeproj</code>, <code>.git</code>, <code>.exe</code>), checkboxes, Move/Copy toggle, and 1-click Undo.
-            </p>
-          </div>
-        </div>
-
-        <div class="showcase-card">
-          <img src="10.jpg" alt="Meeting Minutes Studio" />
-          <div class="showcase-body">
-            <span class="badge-version">On-Device Speech + Office Injection</span>
-            <h3>Meeting Minutes Studio (Word, Excel & Markdown)</h3>
-            <p>
-              Record live meetings or import audio/video/text transcripts. CaptainLocalAI transcribes locally and injects structured agendas, decisions, and action items straight into formatted <code>.docx</code>, <code>.xlsx</code>, or custom company templates.
-            </p>
-          </div>
-        </div>
-
-        <div class="showcase-card">
-          <img src="5.jpg" alt="Automated Work Reports from File Diffs" />
-          <div class="showcase-body">
-            <span class="badge-version">Spotlight + Line-Level Diff Engine</span>
-            <h3>Auto-Generate Daily, Weekly & Monthly Work Reports</h3>
-            <p>
-              Tracks modified source code and documents across your workspaces, compares line-level snapshots, ignores untouched downloads, and compiles structured activity reports in Word, Excel, or Text.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Full-width All-in-One Copilot Showcase -->
-      <div class="showcase-card" style="margin-top: 28px;">
-        <img src="25.jpg" alt="All-in-One Local Copilot" style="aspect-ratio: auto; height: auto; object-fit: contain;" />
-        <div class="showcase-body">
-          <span class="badge-version">Menu Bar + Full Window + Crew Talk</span>
-          <h3>Your All-in-One Local Copilot for Deep Work & Coffee Breaks</h3>
-          <p>
-            Summon CaptainLocalAI instantly from your macOS Menu Bar or expand into a full multi-session workspace. Toggle Chain-of-Thought reasoning, hardened cookie-free Web Search, 4x auto-chunking for huge files, or switch to Crew Talk for voice roleplay and trivia.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Complete Feature Matrix -->
-  <section id="features" style="background: var(--bg-white); border-top: 1px solid var(--border-cool); border-bottom: 1px solid var(--border-cool);">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-tag">Complete Feature Set</span>
-        <h2>Everything Included in One App</h2>
-        <p>Every tool is engineered natively in Swift & Apple's MLX framework for maximum efficiency on Apple Silicon.</p>
-      </div>
-
-      <div class="feature-grid">
-        <div class="feature-card">
-          <div class="feature-icon">🧠</div>
-          <h3>RAM-Aware Auto Model Setup</h3>
-          <p>Automatically detects your Mac's unified memory (8GB to 128GB+) and downloads curated Qwen 3.5, Gemma 4, DeepSeek-R1, or MiniCPM MLX weights in one click.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">📦</div>
-          <h3>Bring Your Own MLX Model (BYOM)</h3>
-          <p>Already downloaded MLX models from Hugging Face? Import any local MLX folder containing <code>config.json</code> and <code>.safetensors</code> straight into Settings.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">🧩</div>
-          <h3>4x Context Auto-Chunking</h3>
-          <p>Need to refactor a massive source file or analyze a long PDF up to 4x beyond single-pass context limits? CaptainLocalAI splits and synthesizes it via Map-Reduce.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">📂</div>
-          <h3>Two-Stage Workspace RAG</h3>
-          <p>Combines IDF-weighted BM25 with Top-5 Hybrid Cosine Similarity (NLTokenizer + NLEmbedding) and relative score cutoffs to eliminate irrelevant file noise.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">🛡️</div>
-          <h3>Smart Organizer & Guardrails</h3>
-          <p>Routes files to existing folders or clean semantic subfolders while protecting code repos (<code>.xcodeproj</code>, <code>.git</code>) and user-blacklisted paths, with 1-click Undo.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">🌐</div>
-          <h3>Hardened Private Web Search</h3>
-          <p>Optional live web search runs over ephemeral, zero-cookie sessions with HTTPS/SSRF guards and prompt-injection isolation tags.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">🎙️</div>
-          <h3>Offline Meeting Minutes</h3>
-          <p>Transcribes live microphone input or imported audio/video files on-device and exports formatted Word, Excel, or Markdown minutes.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">📊</div>
-          <h3>Diff-Based Work Logs</h3>
-          <p>Generates daily, weekly, monthly, or custom-range progress reports from real file edits—supporting custom <code>.docx</code> and <code>.xlsx</code> tag templates.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">🚀</div>
-          <h3>Crew Talk & 7 Languages</h3>
-          <p>Voice-enabled chat, 3-choice trivia, and English conversation practice with Johnny & Meowlin. Fully localized in EN, JA, ZH-Hans, ZH-Hant, KO, FR, and DE.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Remote Mac Bridge & iOS Ecosystem -->
-  <section id="remote">
-    <div class="container">
-      <div class="ecosystem-box">
         <div>
-          <span class="section-tag" style="color: #7dd3fc;">Local Bridge Server & VPN Mesh</span>
-          <h2>Turn Your High-Spec Mac into a Private AI Server</h2>
+          <strong>Zero Data Exfiltration</strong>
+          <span>Disable Wi-Fi and keep working</span>
+        </div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div>
+          <strong>Native Office Output</strong>
+          <span>Exports real .docx & .xlsx files</span>
+        </div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div>
+          <strong>Apple Silicon Native</strong>
+          <span>Built directly on Swift & MLX</span>
+        </div>
+      </div>
+      <div class="proof-item">
+        <div class="proof-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div>
+          <strong>$14.99 One-Time</strong>
+          <span>Own forever, zero API bills</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core 4 Business Automations -->
+  <section id="workflows">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">4 Core Automations</span>
+        <h2>Built to Eliminate Repetitive Work—Without Breaching Confidentiality</h2>
+        <p>Chatting with an LLM is only the starting point. CaptainLocalAI connects directly to your local documents, audio, and folders to produce finished deliverables.</p>
+      </div>
+
+      <div class="workflow-list">
+        <!-- 1. Meeting Minutes -->
+        <article class="workflow-row reveal">
+          <div class="workflow-media">
+            <img src="10.jpg" alt="Meeting Minutes Studio generating Word and Excel files" />
+          </div>
+          <div class="workflow-content">
+            <span class="workflow-tag">01 · On-Device Speech + Office Injection</span>
+            <h3>Meeting Minutes Studio</h3>
+            <p>
+              Record live discussions or import existing audio/video files. Apple's on-device speech engine transcribes locally, and the LLM structures decisions and action items straight into ready-to-share documents.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Exports formatted Word (<code>.docx</code>), Excel (<code>.xlsx</code>), or Markdown
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Injects directly into your company's custom <code>[INSERT_***]</code> templates
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Map-Reduce chunking handles long meetings without losing detail
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 2. Diff-based Work Reports -->
+        <article class="workflow-row reverse reveal">
+          <div class="workflow-media">
+            <img src="5.jpg" alt="Automated Work Reports generated from local file diffs" />
+          </div>
+          <div class="workflow-content">
+            <span class="workflow-tag">02 · Line-Level File Diff Engine</span>
+            <h3>Automated Daily, Weekly & Monthly Work Reports</h3>
+            <p>
+              Stop reconstructing what you worked on every Friday afternoon. CaptainLocalAI scans line-level modifications across your authorized workspaces and drafts accurate progress summaries automatically.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Reads real code and document diffs while ignoring untouched files
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Supports Daily, Weekly, Monthly, and Custom Date Ranges
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Outputs clean Text, Word, or Excel reports ready for management
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 3. Notebook & Two-Stage RAG -->
+        <article class="workflow-row reveal">
+          <div class="workflow-media">
+            <img src="20.jpg" alt="Notebook Mode with PDF Page Captures and Workspace Docs RAG" />
+          </div>
+          <div class="workflow-content">
+            <span class="workflow-tag">03 · Two-Stage BM25 + Cosine RAG</span>
+            <h3>Notebook Mode & Cross-Folder Mac Search</h3>
+            <p>
+              Pin technical specs, contracts, or research PDFs to a thread for page-captured visual answers—or toggle Workspace Docs RAG to search across authorized Mac folders with one-click source links.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Cross-lingual retrieval (ask in your language about English PDFs)
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Automatically captures matching PDF pages inline for fast verification
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Clickable file links open the original document directly on your Mac
+              </li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 4. Smart File Placement -->
+        <article class="workflow-row reverse reveal">
+          <div class="workflow-media">
+            <img src="15.jpg" alt="Smart File Placement Powered by Local RAG" />
+          </div>
+          <div class="workflow-content">
+            <span class="workflow-tag">04 · Semantic Routing + Guardrails</span>
+            <h3>Smart File Placement Powered by Local RAG</h3>
+            <p>
+              Instead of dumping files into generic buckets, CaptainLocalAI reads document contents, compares similarity against your existing Mac folders, and routes files straight into their matching project directories.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Sanctuary Guardrails protect <code>.xcodeproj</code>, <code>.git</code>, <code>package.json</code>, and excluded paths
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Toggle Move vs. Copy (Keep Originals) with per-file checkboxes
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Preview any destination in Finder and revert with 1-Click Undo
+              </li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <!-- Dedicated Persona Guide Teaser -> use-cases.html -->
+      <div class="persona-banner reveal">
+        <div>
+          <span class="eyebrow" style="color: #93c5fd;">Real-World Scenarios</span>
+          <h3>Wondering How It Fits Your Exact Job?</h3>
           <p>
-            Have a powerful Mac Studio or MacBook Pro at home or the office, and a lighter MacBook Air on the go? Connect Mac-to-Mac over local Wi-Fi—or securely from anywhere in the world via private mesh VPNs like Tailscale.
+            From university labs handling unpublished manuscripts to traditional manufacturers guarding decades of trade secrets—see how Johnny & Meowlin solve everyday bottlenecks across 4 real-world roles.
           </p>
-          <ul class="eco-list">
-            <li><span>⚡</span><span><strong>Mac-to-Mac Remote Inference:</strong> Offload heavy 32B–122B parameter models from your laptop to your desktop Mac while keeping local Workspace RAG active.</span></li>
-            <li><span>🔒</span><span><strong>VPN-Ready & Device-Approved:</strong> Built-in Tailscale CGNAT (<code>100.x.x.x</code>) filtering, custom passkeys, and one-time host approval alerts.</span></li>
-            <li><span>📱</span><span><strong>iPhone & iPad Companion (In App Store Review):</strong> Our universal iOS/iPadOS version—featuring on-device lightweight MLX models AND QR-code pairing to your Mac server—is currently in Apple App Store review!</span></li>
-          </ul>
+          <div class="persona-chips">
+            <span class="persona-chip">Researchers & Labs</span>
+            <span class="persona-chip">Non-IT Industry Leaders</span>
+            <span class="persona-chip">Field Sales & Consultants</span>
+            <span class="persona-chip">Everyday Mac Users</span>
+          </div>
+          <a href="use-cases.html" class="btn btn-accent">
+            Open the Use-Case Guide →
+          </a>
         </div>
 
-        <div class="eco-status-card">
-          <h4>📡 Cross-Device Architecture</h4>
-          <p style="font-size: 0.9rem; margin-bottom: 12px;">
-            <strong>1. Standalone Mode:</strong> Run MLX models directly on your MacBook, iPhone, or iPad with zero internet required.
-          </p>
-          <p style="font-size: 0.9rem; margin-bottom: 12px;">
-            <strong>2. Mac-to-Mac Bridge:</strong> Connect a MacBook Air to a Mac Studio over LAN or Tailscale VPN to run massive models remotely.
-          </p>
-          <p style="font-size: 0.9rem; margin-bottom: 0; color: #7dd3fc;">
-            <strong>3. iOS / iPadOS App (Coming Soon):</strong> Currently submitted to Apple for review. Scan a QR code on your Mac to pair in seconds.
-          </p>
+        <div class="crew-mini-panel">
+          <div class="crew-mini-avatars">
+            <img src="Johnny.png" alt="Johnny" />
+            <img src="Meowlin.png" alt="Meowlin" />
+            <div>
+              <strong style="display:block; font-size:0.95rem;">Ask Johnny & Meowlin</strong>
+              <span style="font-size:0.78rem; color:#94a3b8;">Interactive Role-by-Role Walkthrough</span>
+            </div>
+          </div>
+          <blockquote>
+            “Tell us what's slowing you down—confidential PDFs, Friday reports, or client notes on the road—and we'll show you the exact local workflow built for it.”
+          </blockquote>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Pricing & Independent Manifesto -->
-  <section id="independence" style="background: var(--bg-white); border-top: 1px solid var(--border-cool); border-bottom: 1px solid var(--border-cool);">
+  <!-- Technical Architecture Bento Grid -->
+  <section id="architecture" class="bento-section">
     <div class="container">
-      <div class="section-head">
-        <span class="section-tag">Transparent Pricing & Independence</span>
-        <h2>$14.99 Once. Zero VCs. Zero Big-Tech Ties.</h2>
-        <p>Why CaptainLocalAI is priced fairly—and why it will never sell your data or pivot to a subscription trap.</p>
+      <div class="section-head center reveal">
+        <span class="eyebrow">Under the Hood</span>
+        <h2>Engineered for Apple Silicon—Without Command-Line Friction</h2>
+        <p>Deep local-AI engineering wrapped in a clean macOS Menu Bar and Window interface.</p>
       </div>
 
-      <div class="pricing-grid">
-        <div class="pricing-visual">
-          <img src="27.jpg" alt="CaptainLocalAI $14.99 One-Time vs $240/year Cloud AI" />
-          <p style="font-size: 0.92rem; color: var(--text-muted);">
-            Typical cloud AI subscriptions cost <strong>$20/month ($240/year)</strong>—and keep rising. CaptainLocalAI is a single <strong>$14.99</strong> purchase you own forever, with optional Tip Jar icons if you ever want to buy the developer a coffee.
-          </p>
+      <div class="bento-grid reveal">
+        <div class="bento-card dark bento-span-4">
+          <div>
+            <div class="bento-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Encrypted Mac-to-Mac & Mobile Bridge</h3>
+            <p>
+              Keep a high-memory Mac Studio or MacBook Pro running 32B–122B models at home or the office, and connect securely from a lighter MacBook Air—or our upcoming iPhone/iPad app (currently in Apple review)—over LAN or private mesh VPNs like Tailscale (<code>100.x.x.x</code> CGNAT filtering + host device approval).
+            </p>
+          </div>
         </div>
 
-        <div class="manifesto-card">
-          <span class="manifesto-badge">100% Bootstrapped & Self-Funded</span>
-          <h3>No Investors. No Banks. No Big Tech Influence.</h3>
-          <p>
-            CaptainLocalAI is built <strong>100% independently by a solo developer</strong>—completely self-funded without venture capital, bank loans, or corporate backing from Big Tech (GAFAM).
-          </p>
-          <p>
-            Because there are no outside investors demanding hyper-growth metrics, recurring subscription quotas, or user telemetry harvesting, every single feature is designed, coded, and maintained firsthand with care.
-          </p>
-          <p style="margin-bottom: 0;">
-            Zero outsourcing, zero bloat, and zero divided loyalties: just honest software built for people who value digital sovereignty.
-          </p>
+        <div class="bento-card bento-span-2">
+          <div>
+            <div class="bento-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            </div>
+            <h3>Bring Your Own MLX (BYOM)</h3>
+            <p>
+              Import any local MLX folder from Hugging Face (<code>config.json</code> + <code>.safetensors</code>) straight inside Settings—future-proof as new open-weight models drop.
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-card bento-span-2">
+          <div>
+            <div class="bento-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </div>
+            <h3>4x Context Auto-Chunking</h3>
+            <p>
+              Analyze massive source files or long PDFs up to 4x beyond single-pass memory limits via automatic Map-Reduce synthesis.
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-card bento-span-2">
+          <div>
+            <div class="bento-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <h3>RAM-Aware Auto Setup</h3>
+            <p>
+              Detects unified memory (8GB to 128GB+) and recommends curated Qwen 3.5, Gemma 4, DeepSeek-R1, or MiniCPM weights in one click.
+            </p>
+          </div>
+        </div>
+
+        <div class="bento-card bento-span-2">
+          <div>
+            <div class="bento-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3>Hardened Optional Web Search</h3>
+            <p>
+              When you explicitly toggle Web Search on, queries run over ephemeral zero-cookie sessions with SSRF and prompt-injection guards.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-width Copilot Visual -->
+      <div class="copilot-frame reveal">
+        <img src="25.jpg" alt="CaptainLocalAI Menu Bar, Window Mode, Code Reasoning, and Crew Talk" />
+        <div class="copilot-caption">
+          <div>
+            <strong style="font-size:1.05rem; display:block;">Menu Bar, Full Window & Crew Talk—Unified in v2.3</strong>
+            <span style="font-size:0.9rem; color:var(--ink-secondary);">Switch seamlessly between deep code debugging, optional live web lookup, and offline coffee-break chats with Johnny & Meowlin.</span>
+          </div>
+          <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn btn-primary">
+            Get CaptainLocalAI
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Honest Local LLM FAQ -->
-  <section id="faq">
+  <!-- Pricing & Independent Software Governance -->
+  <section id="pricing">
     <div class="container">
-      <div class="section-head">
-        <span class="section-tag">Honest Answers</span>
-        <h2>Frequently Asked Questions & Local AI Realities</h2>
-        <p>Straightforward answers to the most common doubts before buying a local AI app.</p>
+      <div class="section-head center reveal">
+        <span class="eyebrow">Transparent Economics</span>
+        <h2>$14.99 Once. Built to Stay Subscription-Free.</h2>
+        <p>Why CaptainLocalAI costs less than a single month of cloud AI—and why your data is never the product.</p>
       </div>
 
-      <div class="faq-list">
+      <div class="pricing-grid reveal">
+        <div class="pricing-card">
+          <img src="27.jpg" alt="CaptainLocalAI $14.99 one-time vs $240/year cloud subscriptions" />
+          <div class="price-row">
+            <span class="price-big">$14.99</span>
+            <span class="price-sub">One-time purchase on Mac App Store</span>
+          </div>
+          <p style="font-size:0.92rem; color:var(--ink-secondary); margin-bottom:20px;">
+            Standard cloud AI plans run <strong>$20/month ($240/year)</strong> and face rising token costs. CaptainLocalAI runs on hardware you already own—no recurring fees, no seat licenses, and no rate-limit lockouts.
+          </p>
+          <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn btn-accent" style="width:100%;">
+            Purchase on Mac App Store
+          </a>
+        </div>
+
+        <div class="governance-card">
+          <div>
+            <span class="eyebrow">Independent & Self-Funded</span>
+            <h3>Zero VC Pressure. Zero Telemetry. Zero Cloud Lock-In.</h3>
+            <p>
+              CaptainLocalAI is developed as a <strong>100% self-funded, independent macOS software project</strong>—with no venture capital investors, no bank debt, and no Big Tech corporate ties.
+            </p>
+            <p>
+              Because our roadmap isn't dictated by quarterly subscription quotas or ad-tech data harvesting, architectural decisions prioritize reliability, offline longevity, and user sovereignty above all else.
+            </p>
+          </div>
+
+          <div class="principle-grid">
+            <div class="principle-item">
+              <strong>10+ Shipped Updates</strong>
+              <span>Continuous evolution through v2.3 with major RAG & UI upgrades.</span>
+            </div>
+            <div class="principle-item">
+              <strong>Zero Server Dependency</strong>
+              <span>No cloud backend means the app never stops working due to API shutdowns.</span>
+            </div>
+            <div class="principle-item">
+              <strong>Direct Engineering</strong>
+              <span>Every core workflow is built natively in Swift & MLX—no bloated web wrappers.</span>
+            </div>
+            <div class="principle-item">
+              <strong>Active Community</strong>
+              <span>Direct feedback and support via our dedicated Discord channel.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Honest FAQ -->
+  <section id="faq" style="background: var(--bg-surface); border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Honest Answers</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Clear, realistic answers about local AI capabilities, hardware requirements, and privacy.</p>
+      </div>
+
+      <div class="faq-list reveal">
         <details class="faq-item" open>
           <summary>Isn't a local LLM weaker than frontier cloud AI like ChatGPT or Gemini?</summary>
           <div class="faq-answer">
             <p>
-              <strong>Honestly: for ultra-complex frontier reasoning across massive world knowledge, giant cloud clusters still hold an edge.</strong> However, open-weight models (such as Qwen 3.5, Gemma 4, and DeepSeek-R1) have improved dramatically—to the point where 4B–32B models running on Apple Silicon handle coding, summarization, document Q&A, translation, and writing with remarkable accuracy.
+              <strong>Honestly: for ultra-broad trivia across massive world knowledge, giant cloud clusters still hold an edge.</strong> However, modern open-weight models (Qwen 3.5, Gemma 4, DeepSeek-R1) running on Apple Silicon handle document Q&A, meeting summarization, coding, translation, and structured extraction with remarkable precision.
             </p>
             <p>
-              More importantly, cloud AI comes with real drawbacks: strict confidentiality risks when pasting proprietary code or client documents, rate limits, internet dependency, and recurring subscriptions ($240+/year) that are widely expected to keep increasing as cloud compute costs grow. Local AI gives you permanent, private capability with zero ongoing fees.
-            </p>
-          </div>
-        </details>
-
-        <details class="faq-item">
-          <summary>How is CaptainLocalAI different from free tools like Ollama or LM Studio?</summary>
-          <div class="faq-answer">
-            <p>
-              Ollama and LM Studio are fantastic developer runtimes for serving raw models—and you can even import MLX models into CaptainLocalAI. However, they are essentially model runners, not complete daily office suites.
-            </p>
-            <p>
-              <strong>CaptainLocalAI is a ready-to-use native Apple productivity workspace</strong> built on Apple's MLX engine: it automatically recommends and downloads models for your RAM, searches your Mac folders via two-stage BM25 + Cosine RAG, organizes messy folders with project guardrails and Undo, transcribes meetings directly into formatted Word/Excel templates, generates file-diff work reports, and includes a built-in Mac-to-Mac/iOS bridge server.
+              More importantly, cloud AI is often unusable for proprietary code, unpublished research, or client contracts due to confidentiality policies. Local AI lets you automate those sensitive workflows immediately with zero ongoing subscription cost.
             </p>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>Since this is an indie solo-developer app, won't development suddenly stop?</summary>
+          <summary>How is CaptainLocalAI different from free runtimes like Ollama or LM Studio?</summary>
           <div class="faq-answer">
             <p>
-              That is a fair concern with any indie app—so judge by track record rather than promises. Since launch, CaptainLocalAI has already shipped <strong>over 10 App Store updates</strong>, growing steadily all the way to <strong>v2.2</strong> with major architectural upgrades like two-stage RAG, semantic file placement, 4x context chunking, and a companion iOS/iPadOS app currently in Apple review.
+              Ollama and LM Studio are great developer runtimes for serving raw models—and you can import MLX weights into CaptainLocalAI too. However, they are model runners, not end-to-end office automation tools.
             </p>
             <p>
-              Because the app runs 100% on your hardware with zero server hosting bills for the developer, there is no risk of the app shutting down due to cloud API costs.
+              <strong>CaptainLocalAI is a complete native productivity suite:</strong> automatic RAM-based model setup, Two-Stage BM25 + Cosine Workspace RAG, Notebook PDF page captures, Smart File Placement with guardrails and Undo, offline Meeting Minutes to Word/Excel templates, file-diff Work Reports, and an encrypted Mac-to-Mac/iOS bridge.
             </p>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>Why is it only a $14.99 one-time purchase? Is there a hidden catch?</summary>
+          <summary>Will the app keep working long-term without a cloud subscription?</summary>
           <div class="faq-answer">
             <p>
-              <strong>Zero catch, zero telemetry, and zero hidden subscriptions.</strong> The $14.99 price is possible because CaptainLocalAI is 100% self-funded—without VC investors, bank debt, or outsourced development agencies taking a cut—and because all AI inference runs on your own Mac's chip rather than expensive cloud GPUs.
-            </p>
-            <p>
-              Every line of code is written directly by the creator, keeping overhead near zero so the savings go straight to users.
+              Yes. Since launch, CaptainLocalAI has shipped <strong>over 10 App Store updates</strong> through v2.3, adding two-stage RAG, semantic file placement, 4x auto-chunking, and an iOS/iPadOS companion currently in Apple review. Because all inference executes on your own Apple Silicon hardware, there are zero server hosting bills that could ever force a shutdown.
             </p>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>What Mac specifications do I need?</summary>
+          <summary>What Mac specifications are required?</summary>
           <div class="faq-answer">
             <p>
-              CaptainLocalAI requires an <strong>Apple Silicon Mac (M1 / M2 / M3 / M4 or newer)</strong>. It runs on <strong>8GB RAM</strong> using lightweight models (like Qwen 3.5 2B or MiniCPM 5 2B), runs comfortably on <strong>16GB RAM</strong>, and unlocks larger 9B–122B models on <strong>24GB+ RAM</strong> (developed and optimized on M4 24GB).
+              Requires an <strong>Apple Silicon Mac (M1 / M2 / M3 / M4 or newer)</strong>. Runs on <strong>8GB unified memory</strong> with lightweight 2B–4B models, runs smoothly on <strong>16GB</strong>, and unlocks larger 9B–122B models on <strong>24GB+</strong> (developed and tuned on M4 24GB).
             </p>
           </div>
         </details>
@@ -943,15 +1571,112 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <strong style="color: #ffffff;">CaptainLocalAI</strong> · Built independently by Naoshi Maeda.
+        <strong style="color:#ffffff;">CaptainLocalAI</strong> · Independent Offline-First Software Project. © 2026
       </div>
       <div class="footer-links">
+        <a href="use-cases.html">Use Cases</a>
         <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener">Mac App Store</a>
-        <a href="https://discord.gg/PJ9bGPBrsb" target="_blank" rel="noopener">Discord Community</a>
+        <a href="https://discord.gg/PJ9bGPBrsb" target="_blank" rel="noopener">Discord Support</a>
         <a href="#faq">FAQ</a>
       </div>
     </div>
   </footer>
 
+  <script>
+    // Interactive Hero Workflow Switcher
+    const workflowData = {
+      minutes: {
+        steps: [
+          { tag: "INPUT", out: false, text: "Live mic audio or imported <code>.m4a</code> / <code>.mp4</code> meeting recording (on-device Apple Speech)." },
+          { tag: "LOCAL MLX", out: false, text: "Extracts agenda, decisions, owners, and deadlines using your Mac's unified memory." },
+          { tag: "OUTPUT", out: true, text: "Injected directly into formatted <code>.docx</code>, <code>.xlsx</code>, or your company's custom template." }
+        ],
+        metrics: [
+          { label: "Cloud Upload", val: "0 KB", green: true },
+          { label: "Export Format", val: "Word / Excel", green: false },
+          { label: "Monthly Fee", val: "$0 / mo", green: false }
+        ]
+      },
+      reports: {
+        steps: [
+          { tag: "SCAN", out: false, text: "Detects real line-level file diffs across authorized workspaces over your chosen date range." },
+          { tag: "MAP-REDUCE", out: false, text: "Summarizes modified source code, specs, and notes while ignoring untouched downloads." },
+          { tag: "OUTPUT", out: true, text: "Generates structured Daily, Weekly, or Monthly reports in Text, <code>.docx</code>, or <code>.xlsx</code>." }
+        ],
+        metrics: [
+          { label: "Cloud Upload", val: "0 KB", green: true },
+          { label: "Scope", val: "Line Diffs", green: false },
+          { label: "Time Saved", val: "~45m / wk", green: false }
+        ]
+      },
+      rag: {
+        steps: [
+          { tag: "QUERY", out: false, text: "Ask questions in your language across local PDFs, Word, Excel, and PowerPoint folders." },
+          { tag: "2-STAGE RAG", out: false, text: "Ranks candidates with IDF-weighted BM25 + Hybrid Cosine Similarity and hyphen normalization." },
+          { tag: "OUTPUT", out: true, text: "Returns cited answers with inline PDF page captures and 1-click <code>captainopen://</code> links." }
+        ],
+        metrics: [
+          { label: "Cloud Upload", val: "0 KB", green: true },
+          { label: "Retrieval", val: "BM25 + Vec", green: false },
+          { label: "Languages", val: "Cross-Lingual", green: false }
+        ]
+      },
+      organizer: {
+        steps: [
+          { tag: "INSPECT", out: false, text: "Reads file contents in Desktop or Downloads and compares similarity to existing Mac folders." },
+          { tag: "GUARDRAILS", out: false, text: "Automatically protects <code>.xcodeproj</code>, <code>.git</code>, <code>package.json</code>, and excluded paths." },
+          { tag: "EXECUTE", out: true, text: "Move or Copy with per-file checkboxes, Finder path previews, and instant 1-Click Undo." }
+        ],
+        metrics: [
+          { label: "Cloud Upload", val: "0 KB", green: true },
+          { label: "Safety", val: "1-Click Undo", green: false },
+          { label: "Mode", val: "Move / Copy", green: false }
+        ]
+      }
+    };
+
+    const consoleBody = document.getElementById("console-body");
+    const tabs = document.querySelectorAll(".console-tab");
+
+    function renderWorkflow(key) {
+      const data = workflowData[key];
+      if (!data) return;
+      consoleBody.innerHTML =
+        data.steps.map(s => `
+          <div class="pipeline-step">
+            <span class="step-tag ${s.out ? "out" : ""}">${s.tag}</span>
+            <div class="step-text">${s.text}</div>
+          </div>
+        `).join("") +
+        `<div class="console-metrics">` +
+        data.metrics.map(m => `
+          <div class="metric-box">
+            <div class="metric-label">${m.label}</div>
+            <div class="metric-val ${m.green ? "green" : ""}">${m.val}</div>
+          </div>
+        `).join("") +
+        `</div>`;
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderWorkflow(tab.dataset.tab);
+      });
+    });
+
+    // Subtle scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
 </body>
 </html>
