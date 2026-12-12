@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Who It's For — CaptainLocalAI Real-World Use Cases</title>
-  <meta name="description" content="See how software engineers, researchers, traditional industry executives, field sales reps, and everyday Mac users automate confidential work offline with CaptainLocalAI." />
+  <meta name="description" content="See how software engineers, researchers, business owners, sales reps, and everyday Mac users automate confidential work offline with CaptainLocalAI." />
   <link rel="icon" type="image/png" href="512.png" />
   <style>
     :root {
@@ -20,21 +20,18 @@
       --accent-soft: #eff6ff;
       --cyan: #0284c7;
       --cyan-soft: #f0f9ff;
-      --emerald: #059669;
-      --emerald-soft: #ecfdf5;
       --border: #e2e8f0;
       --border-strong: #cbd5e1;
       --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --radius-xl: 24px;
-      --radius-lg: 18px;
       --radius-md: 12px;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
       --shadow-lg: 0 20px 50px -12px rgba(15, 23, 42, 0.1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
 
     body {
       font-family: var(--font-sans);
@@ -42,430 +39,170 @@
       color: var(--ink-primary);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
 
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 
     /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(248, 250, 252, 0.85);
+      background: rgba(248, 250, 252, 0.88);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 68px;
-    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.06rem; letter-spacing: -0.02em; flex-shrink: 0; }
+    .brand img { width: 34px; height: 34px; border-radius: 8px; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      font-weight: 700;
-      font-size: 1.08rem;
-      letter-spacing: -0.02em;
-    }
-
-    .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .back-link {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .nav-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+    .back-link { font-size: 0.9rem; font-weight: 600; color: var(--ink-secondary); display: inline-flex; align-items: center; gap: 5px; }
     .back-link:hover { color: var(--ink-primary); }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 10px 20px;
-      border-radius: 999px;
-      transition: all 0.18s ease;
-      cursor: pointer;
-      border: 1px solid transparent;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-weight: 600; font-size: 0.9rem; padding: 10px 20px; border-radius: 999px;
+      transition: all 0.18s ease; cursor: pointer; border: 1px solid transparent; white-space: nowrap;
     }
+    .btn-primary { background: var(--ink-primary); color: #ffffff; }
+    .btn-primary:hover { background: #1e293b; transform: translateY(-1px); }
+    .btn-accent { background: var(--accent); color: #ffffff; box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25); }
+    .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
-    .btn-primary {
-      background: var(--ink-primary);
-      color: #ffffff;
-    }
+    .nav-cta-mobile { display: none; }
 
-    .btn-primary:hover {
-      background: #1e293b;
-      transform: translateY(-1px);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #ffffff;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
-    }
-
-    .btn-accent:hover {
-      background: var(--accent-hover);
-      transform: translateY(-1px);
-    }
-
-    /* Page Hero */
+    /* Hero */
     .hero {
-      padding: 68px 0 44px;
+      padding: 64px 0 42px;
       text-align: center;
       border-bottom: 1px solid var(--border);
-      background:
-        radial-gradient(ellipse 60% 50% at 50% 0%, rgba(37, 99, 235, 0.08), transparent 70%),
-        var(--bg-page);
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(37, 99, 235, 0.08), transparent 70%), var(--bg-page);
     }
 
     .eyebrow {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 10px;
+      display: inline-block; font-family: var(--font-mono); font-size: 0.76rem;
+      font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
     }
 
     .hero h1 {
-      font-size: clamp(2.1rem, 4vw, 3.05rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.12;
-      margin-bottom: 16px;
-      max-width: 780px;
-      margin-left: auto;
-      margin-right: auto;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.12;
+      margin: 0 auto 16px; max-width: 780px;
     }
 
-    .hero p {
-      font-size: 1.06rem;
-      color: var(--ink-secondary);
-      max-width: 640px;
-      margin: 0 auto 30px;
-    }
+    .hero p { font-size: 1.04rem; color: var(--ink-secondary); max-width: 620px; margin: 0 auto 28px; }
 
-    /* Filter Pills */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
+    .filter-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
     .filter-btn {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      color: var(--ink-secondary);
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 9px 18px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.16s ease;
+      background: var(--bg-surface); border: 1px solid var(--border-strong); color: var(--ink-secondary);
+      font-size: 0.84rem; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: all 0.16s ease;
     }
+    .filter-btn:hover { border-color: var(--ink-primary); color: var(--ink-primary); }
+    .filter-btn.active { background: var(--ink-primary); border-color: var(--ink-primary); color: #ffffff; }
 
-    .filter-btn:hover {
-      border-color: var(--ink-primary);
-      color: var(--ink-primary);
-    }
-
-    .filter-btn.active {
-      background: var(--ink-primary);
-      border-color: var(--ink-primary);
-      color: #ffffff;
-    }
-
-    /* Use-Case Dialogue Cards */
-    .cases-section {
-      padding: 56px 0 88px;
-    }
-
-    .cases-stack {
-      display: grid;
-      gap: 32px;
-    }
+    /* Cases */
+    .cases-section { padding: 48px 0 80px; }
+    .cases-stack { display: grid; gap: 28px; }
 
     .case-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-xl);
+      overflow: hidden; box-shadow: var(--shadow-sm); transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
-
-    .case-card:hover {
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .case-card.hidden {
-      display: none;
-    }
+    .case-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-lg); }
+    .case-card.hidden { display: none; }
 
     .case-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 18px 28px;
-      background: var(--bg-subtle);
-      border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding: 18px 26px; background: var(--bg-subtle); border-bottom: 1px solid var(--border);
     }
 
-    .persona-meta {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .persona-meta { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .persona-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      color: var(--ink-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 38px; height: 38px; border-radius: 10px; background: var(--bg-surface);
+      border: 1px solid var(--border); color: var(--ink-primary);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-
-    .persona-meta h2 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-    }
-
-    .persona-meta span {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--ink-tertiary);
-    }
+    .persona-meta h2 { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.015em; }
+    .persona-meta span { display: block; font-size: 0.8rem; color: var(--ink-tertiary); }
 
     .responder-tag {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
     }
+    .responder-tag.meowlin { background: var(--cyan-soft); color: var(--cyan); }
 
-    .responder-tag.meowlin {
-      background: var(--cyan-soft);
-      color: var(--cyan);
-    }
+    .case-body { padding: 26px; display: grid; gap: 20px; }
 
-    .case-body {
-      padding: 28px;
-      display: grid;
-      gap: 22px;
-    }
-
-    /* Problem Bubble (User Persona) */
     .problem-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-left: 4px solid #64748b;
-      border-radius: 14px;
-      padding: 18px 20px;
+      background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid #64748b;
+      border-radius: 14px; padding: 18px 20px;
     }
-
     .bubble-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--ink-tertiary);
-      margin-bottom: 6px;
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-tertiary); margin-bottom: 6px;
     }
+    .problem-box p { font-size: 0.98rem; color: var(--ink-primary); font-weight: 500; line-height: 1.6; }
 
-    .problem-box p {
-      font-size: 1rem;
-      color: var(--ink-primary);
-      font-weight: 500;
-      line-height: 1.6;
-    }
+    .solution-row { display: grid; grid-template-columns: 76px 1fr; gap: 18px; align-items: start; }
+    .solution-row > * { min-width: 0; }
 
-    /* Solution Row (Johnny or Meowlin) */
-    .solution-row {
-      display: grid;
-      grid-template-columns: 76px 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .crew-avatar {
-      text-align: center;
-    }
-
+    .crew-avatar { text-align: center; }
     .crew-avatar img {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      object-fit: contain;
-      background: var(--bg-subtle);
-      border: 2px solid var(--border);
-      padding: 6px;
-      margin: 0 auto 6px;
+      width: 68px; height: 68px; border-radius: 50%; object-fit: contain;
+      background: var(--bg-subtle); border: 2px solid var(--border); padding: 6px; margin: 0 auto 6px;
     }
-
-    .crew-avatar span {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--ink-secondary);
-    }
+    .crew-avatar span { font-size: 0.76rem; font-weight: 700; color: var(--ink-secondary); }
 
     .solution-bubble {
-      background: var(--accent-soft);
-      border: 1px solid rgba(37, 99, 235, 0.16);
-      border-radius: 16px;
-      padding: 20px 22px;
+      background: var(--accent-soft); border: 1px solid rgba(37, 99, 235, 0.16);
+      border-radius: 16px; padding: 20px;
     }
+    .solution-bubble.meowlin { background: var(--cyan-soft); border-color: rgba(2, 132, 199, 0.18); }
+    .solution-bubble p { font-size: 0.95rem; color: var(--ink-primary); margin-bottom: 16px; }
 
-    .solution-bubble.meowlin {
-      background: var(--cyan-soft);
-      border-color: rgba(2, 132, 199, 0.18);
-    }
+    .feature-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .feature-pill { background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+    .feature-pill strong { display: block; font-size: 0.86rem; color: var(--ink-primary); margin-bottom: 3px; }
+    .feature-pill span { font-size: 0.8rem; color: var(--ink-secondary); line-height: 1.45; display: block; }
+    .feature-pill code { font-family: var(--font-mono); font-size: 0.76rem; background: rgba(15, 23, 42, 0.06); padding: 1px 4px; border-radius: 4px; }
 
-    .solution-bubble p {
-      font-size: 0.96rem;
-      color: var(--ink-primary);
-      margin-bottom: 16px;
-    }
-
-    .feature-pills {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .feature-pill {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 15px;
-    }
-
-    .feature-pill strong {
-      display: block;
-      font-size: 0.86rem;
-      color: var(--ink-primary);
-      margin-bottom: 3px;
-    }
-
-    .feature-pill span {
-      font-size: 0.8rem;
-      color: var(--ink-secondary);
-      line-height: 1.45;
-      display: block;
-    }
-
-    .feature-pill code {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      background: rgba(15, 23, 42, 0.06);
-      padding: 1px 4px;
-      border-radius: 4px;
-    }
-
-    /* Bottom CTA */
     .cta-box {
-      margin-top: 48px;
-      background: var(--bg-dark);
-      color: #ffffff;
-      border-radius: var(--radius-xl);
-      padding: 44px 32px;
-      text-align: center;
+      margin-top: 44px; background: var(--bg-dark); color: #ffffff;
+      border-radius: var(--radius-xl); padding: 40px 28px; text-align: center;
     }
-
-    .cta-box h2 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 10px;
-    }
-
-    .cta-box p {
-      color: #cbd5e1;
-      max-width: 560px;
-      margin: 0 auto 24px;
-      font-size: 0.98rem;
-    }
-
-    .cta-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
+    .cta-box h2 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .cta-box p { color: #cbd5e1; max-width: 540px; margin: 0 auto 24px; font-size: 0.96rem; }
+    .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 
     footer {
-      background: var(--bg-dark);
-      color: #94a3b8;
-      padding: 40px 0;
-      font-size: 0.88rem;
-      border-top: 1px solid rgba(148, 163, 184, 0.15);
+      background: var(--bg-dark); color: #94a3b8; padding: 40px 0;
+      font-size: 0.88rem; border-top: 1px solid rgba(148, 163, 184, 0.15);
     }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 22px;
-    }
-
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .footer-links { display: flex; gap: 22px; }
     .footer-links a:hover { color: #ffffff; }
 
     @media (max-width: 760px) {
+      .container { padding: 0 16px; }
+      .nav-inner { height: 60px; }
+      .brand { font-size: 0.96rem; gap: 8px; }
+      .brand img { width: 30px; height: 30px; }
+      .nav-cta-desktop { display: none; }
+      .nav-cta-mobile { display: inline-flex; padding: 8px 13px; font-size: 0.8rem; }
+      .back-link { font-size: 0.82rem; }
       .solution-row { grid-template-columns: 1fr; }
       .crew-avatar { display: flex; align-items: center; gap: 10px; text-align: left; }
-      .crew-avatar img { width: 48px; height: 48px; margin: 0; }
+      .crew-avatar img { width: 46px; height: 46px; margin: 0; }
       .feature-pills { grid-template-columns: 1fr; }
-      .case-body { padding: 20px; }
+      .case-header { padding: 16px 18px; }
+      .case-body { padding: 18px; }
+      .cta-actions .btn { width: 100%; }
     }
   </style>
 </head>
@@ -480,11 +217,14 @@
       </a>
       <div class="nav-right">
         <a href="index.html" class="back-link">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
-          Overview
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          Home
         </a>
-        <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn btn-primary">
+        <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn btn-primary nav-cta-desktop">
           Mac App Store · $14.99
+        </a>
+        <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn btn-primary nav-cta-mobile">
+          Get · $14.99
         </a>
       </div>
     </div>
@@ -494,17 +234,17 @@
   <section class="hero">
     <div class="container">
       <span class="eyebrow">Real-World Scenarios</span>
-      <h1>Real Bottlenecks. Answered by Johnny &amp; Meowlin.</h1>
+      <h1>Real Headaches. Answered by Johnny &amp; Meowlin.</h1>
       <p>
-        Not everyone uses AI for the same reason. Pick the role closest to your daily work to see how CaptainLocalAI automates confidential tasks completely offline.
+        Not everyone uses AI the same way. Pick the role closest to your day to see how CaptainLocalAI handles the annoying stuff completely offline.
       </p>
 
       <div class="filter-bar" role="tablist">
         <button class="filter-btn active" data-filter="all">All Roles (5)</button>
-        <button class="filter-btn" data-filter="engineer">Software Engineers &amp; IT</button>
+        <button class="filter-btn" data-filter="engineer">Software Engineers</button>
         <button class="filter-btn" data-filter="researcher">Researchers &amp; Labs</button>
-        <button class="filter-btn" data-filter="executive">Traditional Industry Leaders</button>
-        <button class="filter-btn" data-filter="sales">Field Sales &amp; Consultants</button>
+        <button class="filter-btn" data-filter="executive">Business Owners</button>
+        <button class="filter-btn" data-filter="sales">Sales &amp; Consultants</button>
         <button class="filter-btn" data-filter="everyday">Everyday Mac Users</button>
       </div>
     </div>
@@ -515,7 +255,7 @@
     <div class="container">
       <div class="cases-stack">
 
-        <!-- 1. Software Engineers & IT Teams -->
+        <!-- 1. Software Engineer (Blunt / annoyed dev) -->
         <article class="case-card" data-role="engineer">
           <div class="case-header">
             <div class="persona-meta">
@@ -523,8 +263,8 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
               </div>
               <div>
-                <h2>Software Engineer &amp; IT Team</h2>
-                <span>NDA-bound client codebases, enterprise security policies, and weekly dev logs</span>
+                <h2>Software Engineer</h2>
+                <span>NDA codebases, strict IT rules, and dreaded Friday status reports</span>
               </div>
             </div>
             <span class="responder-tag">Answered by Johnny</span>
@@ -532,9 +272,9 @@
 
           <div class="case-body">
             <div class="problem-box">
-              <div class="bubble-label">The Bottleneck</div>
+              <div class="bubble-label">Real Frustration</div>
               <p>
-                “Our security policy strictly forbids pasting proprietary source code, internal API specs, or client logs into external cloud AI. On top of that, piecing together what I actually modified across dozens of files for Friday's progress report eats up time I'd rather spend shipping.”
+                “Security literally blocked ChatGPT on our work network because of client NDAs—fair enough, I get it. What drives me nuts is spending 40 minutes every Friday digging through git history and random scratch notes just to write a weekly update nobody reads carefully anyway.”
               </p>
             </div>
 
@@ -545,24 +285,24 @@
               </div>
               <div class="solution-bubble">
                 <p>
-                  <strong>“Keep your repo strictly local—and let your Mac handle the boilerplate.”</strong> CaptainLocalAI runs natively on Apple Silicon MLX, protects your project directories with built-in guardrails, and turns your real code diffs into clean status reports automatically.
+                  <strong>“Keep the code on your machine and let your Mac write the Friday recap.”</strong> Everything runs locally on Apple Silicon, your repos stay untouched, and your actual file edits turn into a clean status report in one click.
                 </p>
                 <div class="feature-pills">
                   <div class="feature-pill">
-                    <strong>Line-Level Diff Work Reports</strong>
-                    <span>Scans actual code and doc edits across authorized workspaces to compile accurate Daily or Weekly engineering reports automatically.</span>
+                    <strong>Auto Work Reports from Real Edits</strong>
+                    <span>Scans what you actually changed in your work folders and drafts your Daily or Weekly update automatically.</span>
                   </div>
                   <div class="feature-pill">
-                    <strong>4x Context Chunking &amp; BYOM</strong>
-                    <span>Refactor massive source files up to 4x past single-pass limits, and import the latest coding MLX models straight from Hugging Face.</span>
+                    <strong>4x Large-File Auto-Splitting</strong>
+                    <span>Review huge source files past normal memory limits, or import the latest coding MLX models from Hugging Face.</span>
                   </div>
                   <div class="feature-pill">
-                    <strong>Sanctuary Guardrails for Repos</strong>
-                    <span>Smart Organizer automatically protects <code>.git</code>, <code>.xcodeproj</code>, and <code>package.json</code> directories so your builds never break.</span>
+                    <strong>Repo Safety Locks</strong>
+                    <span>Smart Organizer automatically protects <code>.git</code>, <code>.xcodeproj</code>, and <code>package.json</code> folders so nothing breaks.</span>
                   </div>
                   <div class="feature-pill">
                     <strong>Mac-to-Mac Remote Bridge</strong>
-                    <span>Offload heavy 32B–122B reasoning models to a desktop Mac Studio at home or the office over LAN or Tailscale VPN.</span>
+                    <span>Run heavy 32B–122B models on a desktop Mac Studio at home and connect from your MacBook Air over Tailscale.</span>
                   </div>
                 </div>
               </div>
@@ -570,7 +310,7 @@
           </div>
         </article>
 
-        <!-- 2. Researcher -->
+        <!-- 2. Researcher (Calm, methodical) -->
         <article class="case-card" data-role="researcher">
           <div class="case-header">
             <div class="persona-meta">
@@ -579,7 +319,7 @@
               </div>
               <div>
                 <h2>Academic &amp; R&amp;D Researcher</h2>
-                <span>Handling unpublished manuscripts, experimental data, and hundreds of PDFs</span>
+                <span>Unpublished manuscripts, lab data, and hundreds of PDFs</span>
               </div>
             </div>
             <span class="responder-tag">Answered by Johnny</span>
@@ -587,9 +327,9 @@
 
           <div class="case-body">
             <div class="problem-box">
-              <div class="bubble-label">The Bottleneck</div>
+              <div class="bubble-label">Real Frustration</div>
               <p>
-                “I have hundreds of academic PDFs scattered across my Mac, and my lab's unpublished datasets cannot be uploaded to external cloud AI. Even when I search locally, filenames don't match the technical terms inside the papers—and long manuscripts blow past normal context windows.”
+                “I have around 400 papers sitting in folders with unhelpful filenames like <code>final_v3_revised.pdf</code>. I can't upload unpublished lab results to a cloud AI, and I just want a quiet way to find which paper mentioned a specific parameter without opening twenty PDFs by hand.”
               </p>
             </div>
 
@@ -600,24 +340,24 @@
               </div>
               <div class="solution-bubble">
                 <p>
-                  <strong>“Relax—keep your Wi-Fi off and let your Mac do the heavy lifting.”</strong> CaptainLocalAI was built for literature review and confidential technical documents. Pin your core papers into a chat Notebook, or search entire folders without uploading a single figure or dataset.
+                  <strong>“Turn off Wi-Fi, pour a coffee, and let your Mac dig through the stack.”</strong> Pin your key papers to a Notebook or search whole folders locally—with inline page previews so you can verify every number yourself.
                 </p>
                 <div class="feature-pills">
                   <div class="feature-pill">
-                    <strong>Two-Stage Workspace Docs RAG</strong>
-                    <span>Combines BM25 + Hybrid Cosine Similarity with hyphen normalization to locate exact experimental numbers inside PDFs—and opens the source file in one click.</span>
+                    <strong>Deep Local Folder Search</strong>
+                    <span>Finds exact terms and concepts inside your PDFs—even across languages—and opens the original file in one click.</span>
                   </div>
                   <div class="feature-pill">
-                    <strong>Notebook Mode + PDF Page Captures</strong>
-                    <span>Pin specific papers or specs to a thread and automatically view captured reference pages alongside structured comparisons.</span>
+                    <strong>Notebook Mode + Page Previews</strong>
+                    <span>Pin core papers to a thread and automatically see captured PDF pages right alongside the answer.</span>
                   </div>
                   <div class="feature-pill">
-                    <strong>4x Context Auto-Chunking</strong>
-                    <span>Process massive papers, codebases, or raw logs up to 4x beyond single-pass limits using automatic Map-Reduce synthesis.</span>
+                    <strong>4x Auto-Splitting for Long Papers</strong>
+                    <span>Handle long manuscripts, theses, or raw data tables without hitting single-pass context limits.</span>
                   </div>
                   <div class="feature-pill">
-                    <strong>Bring Your Own MLX (BYOM)</strong>
-                    <span>Load specialized open-weight models directly from Hugging Face onto your Mac whenever new science-focused checkpoints arrive.</span>
+                    <strong>Bring Your Own MLX Models</strong>
+                    <span>Load specialized open-weight models from Hugging Face straight onto your Mac anytime.</span>
                   </div>
                 </div>
               </div>
@@ -625,7 +365,7 @@
           </div>
         </article>
 
-        <!-- 3. Non-IT Industry Executive -->
+        <!-- 3. Traditional Business Owner (Grounded, practical, no-BS) -->
         <article class="case-card" data-role="executive">
           <div class="case-header">
             <div class="persona-meta">
@@ -633,8 +373,8 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
               </div>
               <div>
-                <h2>Traditional Industry Owner / Operations Leader</h2>
-                <span>Manufacturing, logistics, legal, or legacy sectors guarding proprietary know-how</span>
+                <h2>Business Owner / Operations Manager</h2>
+                <span>Manufacturing, legal, accounting, or any team guarding trade secrets</span>
               </div>
             </div>
             <span class="responder-tag">Answered by Johnny</span>
@@ -642,9 +382,9 @@
 
           <div class="case-body">
             <div class="problem-box">
-              <div class="bubble-label">The Bottleneck</div>
+              <div class="bubble-label">Real Frustration</div>
               <p>
-                “Our competitive edge is decades of accumulated process know-how, pricing formulas, and internal specs. We want AI to cut down meeting minutes and paperwork, but we absolutely cannot risk proprietary trade secrets leaking to third-party cloud servers—or paying endless per-seat subscriptions.”
+                “I don't care about AI hype. We've got thirty years of pricing sheets, supplier specs, and client contracts we cannot afford to leak. I just want something that writes our meeting minutes in our own Word format without locking us into another $20/month per-person subscription.”
               </p>
             </div>
 
@@ -655,24 +395,24 @@
               </div>
               <div class="solution-bubble">
                 <p>
-                  <strong>“If it never leaves your building, it can never leak.”</strong> You can literally turn off Wi-Fi and run every core tool in CaptainLocalAI. It fits straight into your existing Word and Excel formats without forcing your team to migrate to a cloud platform.
+                  <strong>“If it never leaves the office, it can't leak.”</strong> You can unplug the internet and still run every tool in CaptainLocalAI. It plugs straight into your existing Word and Excel templates—no cloud migration required.
                 </p>
                 <div class="feature-pills">
                   <div class="feature-pill">
-                    <strong>100% Air-Gapped Operation</strong>
-                    <span>Zero cloud APIs, zero telemetry, zero external storage. All speech transcription and LLM inference execute natively on Apple Silicon.</span>
+                    <strong>100% Offline Operation</strong>
+                    <span>Zero cloud servers, zero tracking. Speech transcription and AI writing both happen strictly on your Mac.</span>
                   </div>
                   <div class="feature-pill">
-                    <strong>Custom Company Word &amp; Excel Templates</strong>
-                    <span>Inject meeting minutes and progress reports straight into your existing <code>.docx</code> and <code>.xlsx</code> forms via custom tags.</span>
+                    <strong>Your Existing Word &amp; Excel Forms</strong>
+                    <span>Drop custom tags into your company's <code>.docx</code> or <code>.xlsx</code> templates and export ready-to-file documents.</span>
                   </div>
                   <div class="feature-pill">
-                    <strong>Smart Organizer with Guardrails</strong>
-                    <span>Route scattered invoices, specs, and PDFs into matching folders automatically—with Move/Copy controls and 1-Click Undo.</span>
+                    <strong>Safe File Sorting + Undo</strong>
+                    <span>Sort scattered invoices and quotes into the right folders automatically—with 1-Click Undo if anything looks off.</span>
                   </div>
                   <div class="feature-pill">
-                    <strong>$14.99 One-Time Ownership</strong>
-                    <span>No recurring seat fees or surprise token bills—and zero dependency on external SaaS vendors staying online.</span>
+                    <strong>$14.99 Once, Own Forever</strong>
+                    <span>No recurring per-seat fees, no surprise bills, and no risk of a SaaS company shutting down your workflow.</span>
                   </div>
                 </div>
               </div>
@@ -680,7 +420,7 @@
           </div>
         </article>
 
-        <!-- 4. Field Sales & Consultants -->
+        <!-- 4. Field Sales / Consultant (Venting / fed up at 9 PM) -->
         <article class="case-card" data-role="sales">
           <div class="case-header">
             <div class="persona-meta">
@@ -688,8 +428,8 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
               </div>
               <div>
-                <h2>Field Sales &amp; Client-Facing Consultant</h2>
-                <span>Back-to-back client visits, post-meeting summaries, and weekly reporting</span>
+                <h2>Sales Rep &amp; Client Consultant</h2>
+                <span>Back-to-back calls, messy voice notes, and late-night admin work</span>
               </div>
             </div>
             <span class="responder-tag meowlin">Answered by Meowlin</span>
@@ -697,9 +437,9 @@
 
           <div class="case-body">
             <div class="problem-box">
-              <div class="bubble-label">The Bottleneck</div>
+              <div class="bubble-label">Real Frustration</div>
               <p>
-                “After a full day of client meetings, I'm stuck spending hours turning voice notes into structured call reports and weekly updates. I can't paste client names and contract details into public cloud chatbots, and lugging a heavy workstation everywhere isn't realistic.”
+                “Seriously, why am I still sitting at my laptop at 9 PM formatting call summaries?! I had five client meetings today, I can't paste their contract numbers into public AI tools, and I'm sick of rewriting the exact same notes into Word every single night.”
               </p>
             </div>
 
@@ -710,24 +450,24 @@
               </div>
               <div class="solution-bubble meowlin">
                 <p>
-                  <strong>“Stop spending your evenings formatting reports!”</strong> Drop your meeting audio into Meeting Minutes Studio, let Diff Work Reports compile your Friday summary automatically, and even tap into your office Mac's horsepower remotely over a private VPN.
+                  <strong>“Close your laptop by 6 PM—seriously!”</strong> Drop your meeting recording into Meeting Minutes Studio, let Work Reports build your weekly recap from your proposal edits, and pull up past client PDFs right from the Menu Bar.
                 </p>
                 <div class="feature-pills">
                   <div class="feature-pill">
                     <strong>Audio-to-Word/Excel Minutes</strong>
-                    <span>Import recordings or record live—CaptainLocalAI extracts decisions, objections, and next actions into clean client-ready docs.</span>
+                    <span>Record live or import audio—CaptainLocalAI pulls out decisions, objections, and next steps into a clean doc.</span>
                   </div>
                   <div class="feature-pill">
-                    <strong>Automated Weekly Progress Reports</strong>
-                    <span>Reads real edits across your proposal folders and drafts your weekly activity log in one click.</span>
+                    <strong>One-Click Weekly Recaps</strong>
+                    <span>Reads your actual edits across client folders and drafts your weekly activity log automatically.</span>
                   </div>
                   <div class="feature-pill">
-                    <strong>Encrypted Remote Mac Bridge</strong>
-                    <span>Carry a light MacBook Air (or our upcoming iOS/iPadOS companion) and connect securely to your office Mac over Tailscale VPN.</span>
+                    <strong>Private Remote Mac Bridge</strong>
+                    <span>Travel light with a MacBook Air (or our upcoming iPhone/iPad app) and tap into your office Mac securely over VPN.</span>
                   </div>
                   <div class="feature-pill">
                     <strong>Menu Bar Quick Summon</strong>
-                    <span>Pull up past client PDFs or draft a follow-up reply from the macOS Menu Bar in two seconds without switching apps.</span>
+                    <span>Check a client PDF or draft a follow-up email from the top Menu Bar in two seconds without losing focus.</span>
                   </div>
                 </div>
               </div>
@@ -735,7 +475,7 @@
           </div>
         </article>
 
-        <!-- 5. Everyday Mac User -->
+        <!-- 5. Everyday Mac User (Relatable, intimidated by Terminal, NO English practice gag!) -->
         <article class="case-card" data-role="everyday">
           <div class="case-header">
             <div class="persona-meta">
@@ -743,8 +483,8 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
               </div>
               <div>
-                <h2>Everyday Mac User &amp; Lifelong Learner</h2>
-                <span>Wants private AI without terminal commands or $240/year subscriptions</span>
+                <h2>Everyday Mac User &amp; Student</h2>
+                <span>Wants private AI without Terminal commands or $240/year subscriptions</span>
               </div>
             </div>
             <span class="responder-tag meowlin">Answered by Meowlin</span>
@@ -752,9 +492,9 @@
 
           <div class="case-body">
             <div class="problem-box">
-              <div class="bubble-label">The Bottleneck</div>
+              <div class="bubble-label">Real Frustration</div>
               <p>
-                “I keep hearing about local AI, but installing command-line tools and picking quantization files sounds intimidating. I just want an easy Mac app to organize my messy Downloads folder, help me study PDFs, and practice English—without paying $20 every single month.”
+                “Every YouTube video says ‘just run a local AI in Terminal!’—yeah, no thanks. I don't know what a Q4_K_M quantization is. I just want a normal Mac app to clean up my chaotic Downloads folder, help me study long PDFs, and brainstorm ideas without paying $20 every month.”
               </p>
             </div>
 
@@ -765,20 +505,20 @@
               </div>
               <div class="solution-bubble meowlin">
                 <p>
-                  <strong>“Zero terminal commands required—promise!”</strong> CaptainLocalAI checks your Mac's memory automatically and sets up the best model in one click. Clean up your Desktop, study for exams, or take a coffee break with us in Crew Talk!
+                  <strong>“Zero Terminal commands—we promise!”</strong> CaptainLocalAI checks your Mac's memory automatically and sets up the right model in one click. Tidy your Desktop, study for exams, or take a coffee break with us in Crew Talk!
                 </p>
                 <div class="feature-pills">
                   <div class="feature-pill">
-                    <strong>1-Click RAM Auto-Setup</strong>
-                    <span>Automatically detects 8GB, 16GB, or 24GB+ Macs and downloads the ideal MLX model with zero technical configuration.</span>
+                    <strong>1-Click Auto-Setup</strong>
+                    <span>Automatically detects 8GB, 16GB, or 24GB+ Macs and downloads the right model with zero guesswork.</span>
                   </div>
                   <div class="feature-pill">
                     <strong>Smart Desktop &amp; Downloads Cleanup</strong>
-                    <span>Reads receipts, manuals, and travel vouchers to tidy your Mac into clean folders—with 1-Click Undo if you change your mind.</span>
+                    <span>Reads receipts, manuals, and travel bookings to sort your Mac neatly—with 1-Click Undo anytime.</span>
                   </div>
                   <div class="feature-pill">
-                    <strong>Crew Talk &amp; English Practice</strong>
-                    <span>Chat by voice with Johnny &amp; Meowlin, practice real-world English scenarios, or unwind with 3-choice trivia quizzes offline.</span>
+                    <strong>Offline Voice Chat, Brainstorming &amp; Trivia</strong>
+                    <span>Talk by voice with Johnny &amp; Meowlin, bounce ideas around, or unwind with 3-choice trivia quizzes offline.</span>
                   </div>
                   <div class="feature-pill">
                     <strong>Pay Once, Own Forever</strong>
