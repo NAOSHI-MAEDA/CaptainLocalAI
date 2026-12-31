@@ -333,6 +333,7 @@
     }
 
     .device-cluster {
+      padding-top: 28px;
       position: relative;
       display: flex;
       justify-content: center;
@@ -343,8 +344,9 @@
 
     /* 1. Center MacBook Pro Frame */
     .device-mac {
+      top: -14px;  
       position: relative;
-      z-index: 1;
+      z-index: 5; 
       width: 72%;
       max-width: 740px;
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -478,7 +480,8 @@
     /* Device Floating Labels */
     .device-label {
       position: absolute;
-      top: -12px;
+      top: -14px;
+      z-index: 5; 
       left: 50%;
       transform: translateX(-50%);
       font-family: var(--font-mono);
