@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CaptainLocalAI — 100% Offline Work Automation & Private AI for Mac</title>
-  <meta name="description" content="Turn meetings into Word/Excel minutes, auto-draft work reports from your actual file edits, search local folders, and tidy messy files—100% offline on Apple Silicon. $14.99 once." />
+  <title>CaptainLocalAI — 100% Offline Local AI for Mac, iPhone &amp; iPad</title>
+  <meta name="description" content="Now live on iPhone, iPad & Mac! Turn meetings into Word/Excel minutes, auto-draft work reports from your actual file edits, search local folders, and tidy messy files—100% offline on Apple Silicon. $14.99 once." />
   <link rel="icon" type="image/png" href="512.png" />
   <style>
     :root {
@@ -185,36 +185,37 @@
 
     .nav-cta-mobile { display: none; }
 
-    /* Hero */
+    /* Hero — Centered Apple-Style Ecosystem Launch */
     .hero {
-      padding: 72px 0 80px;
+      padding: 64px 0 84px;
       position: relative;
       border-bottom: 1px solid var(--border);
+      overflow: hidden;
     }
 
     .hero::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 65% 55% at 75% 15%, rgba(37, 99, 235, 0.09), transparent 70%),
-                  radial-gradient(ellipse 50% 45% at 15% 85%, rgba(5, 150, 105, 0.06), transparent 65%);
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(37, 99, 235, 0.12), transparent 68%),
+        radial-gradient(ellipse 45% 40% at 15% 80%, rgba(5, 150, 105, 0.08), transparent 65%),
+        radial-gradient(ellipse 45% 40% at 85% 80%, rgba(99, 102, 241, 0.08), transparent 65%);
       pointer-events: none;
     }
 
-    .hero-grid {
+    .hero-center {
       position: relative;
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 48px;
-      align-items: center;
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto 44px;
     }
-
-    .hero-grid > * { min-width: 0; }
 
     .status-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       margin-bottom: 22px;
     }
@@ -224,9 +225,9 @@
       align-items: center;
       gap: 7px;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 600;
-      padding: 5px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -236,8 +237,15 @@
 
     .status-badge.live {
       background: var(--emerald-soft);
-      border-color: rgba(5, 150, 105, 0.25);
+      border-color: rgba(5, 150, 105, 0.3);
       color: var(--emerald);
+    }
+
+    .status-badge.ios-launch {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
     }
 
     .pulse-dot {
@@ -249,12 +257,16 @@
       flex-shrink: 0;
     }
 
+    .status-badge.ios-launch .pulse-dot {
+      background: #6ee7b7;
+    }
+
     .pulse-dot::after {
       content: "";
       position: absolute;
       inset: -4px;
       border-radius: 50%;
-      border: 1.5px solid var(--emerald);
+      border: 1.5px solid currentColor;
       animation: pulseRing 2.2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
     }
 
@@ -264,27 +276,33 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.15rem, 4.3vw, 3.45rem);
-      line-height: 1.08;
+      font-size: clamp(2.3rem, 5vw, 3.85rem);
+      line-height: 1.06;
       font-weight: 800;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.038em;
       color: var(--ink-primary);
       margin-bottom: 20px;
     }
 
-    .hero h1 .underline-accent { color: var(--accent); }
+    .hero h1 .underline-accent {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
 
     .hero p.lead {
-      font-size: 1.06rem;
+      font-size: 1.1rem;
       color: var(--ink-secondary);
-      max-width: 560px;
-      margin-bottom: 28px;
+      max-width: 680px;
+      margin: 0 auto 28px;
       line-height: 1.65;
     }
 
     .hero-cta {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 12px;
       margin-bottom: 22px;
     }
@@ -292,7 +310,8 @@
     .hero-specs {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      justify-content: center;
+      gap: 18px;
       font-size: 0.82rem;
       color: var(--ink-tertiary);
       font-family: var(--font-mono);
@@ -304,15 +323,234 @@
       gap: 6px;
     }
 
-    /* Interactive Workflow Console */
+    /* ======================================================
+       3-Device Layered Ecosystem Mockup (Mac + iPad + iPhone)
+       ====================================================== */
+    .ecosystem-stage {
+      position: relative;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .device-cluster {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      padding: 16px 0 36px;
+      min-height: 520px;
+    }
+
+    /* 1. Center MacBook Pro Frame */
+    .device-mac {
+      position: relative;
+      z-index: 1;
+      width: 72%;
+      max-width: 740px;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .mac-lid {
+      background: #0d1117;
+      border-radius: 20px 20px 6px 6px;
+      padding: 12px 12px 14px;
+      border: 2px solid #334155;
+      box-shadow: 0 30px 70px -15px rgba(9, 14, 26, 0.32), 0 0 0 1px rgba(255,255,255,0.08) inset;
+      position: relative;
+    }
+
+    .mac-camera {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #334155;
+      margin: 0 auto 8px;
+    }
+
+    .mac-screen {
+      border-radius: 8px;
+      overflow: hidden;
+      background: #0f172a;
+      aspect-ratio: 16 / 10;
+    }
+
+    .mac-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: opacity 0.25s ease;
+    }
+
+    .mac-base {
+      height: 16px;
+      width: 112%;
+      margin-left: -6%;
+      background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 55%, #64748b 100%);
+      border-radius: 2px 2px 14px 14px;
+      position: relative;
+      box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.28);
+    }
+
+    .mac-base::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 5px;
+      background: #94a3b8;
+      border-radius: 0 0 6px 6px;
+    }
+
+    /* 2. Left-Front iPad Air Frame */
+    .device-ipad {
+      position: absolute;
+      left: 0;
+      bottom: 8px;
+      z-index: 2;
+      width: 30%;
+      max-width: 300px;
+      background: #0f172a;
+      border-radius: 22px;
+      padding: 10px;
+      border: 2px solid #475569;
+      box-shadow: 0 28px 60px -12px rgba(9, 14, 26, 0.42), 0 0 0 1px rgba(255,255,255,0.1) inset;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .device-ipad:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .ipad-screen {
+      border-radius: 13px;
+      overflow: hidden;
+      background: #ffffff;
+      aspect-ratio: 3 / 4.25;
+    }
+
+    .ipad-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: opacity 0.25s ease;
+    }
+
+    /* 3. Right-Front iPhone Pro Frame */
+    .device-iphone {
+      position: absolute;
+      right: 12px;
+      bottom: 4px;
+      z-index: 3;
+      width: 21%;
+      max-width: 215px;
+      background: #0f172a;
+      border-radius: 32px;
+      padding: 8px;
+      border: 2px solid #475569;
+      box-shadow: 0 32px 65px -12px rgba(9, 14, 26, 0.48), 0 0 0 1px rgba(255,255,255,0.14) inset;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .device-iphone:hover {
+      transform: translateY(-10px) scale(1.03);
+    }
+
+    .iphone-screen {
+      border-radius: 25px;
+      overflow: hidden;
+      background: #ffffff;
+      aspect-ratio: 9 / 19.3;
+      position: relative;
+    }
+
+    .iphone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: opacity 0.25s ease;
+    }
+
+    /* Device Floating Labels */
+    .device-label {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--ink-primary);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.22);
+    }
+
+    .device-label.new-badge {
+      background: var(--accent);
+    }
+
+    /* Interactive Showcase Switcher below Mockup */
+    .stage-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .stage-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stage-btn:hover {
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+    }
+
+    .stage-btn.active {
+      background: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.18);
+    }
+
+    .stage-caption {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin-top: 12px;
+      min-height: 1.5em;
+    }
+
+    /* Interactive Workflow Console (kept as dedicated showcase block) */
     .console-card {
       background: var(--bg-dark);
       color: #f8fafc;
       border-radius: var(--radius-xl);
       border: 1px solid rgba(148, 163, 184, 0.18);
-      box-shadow: 0 28px 60px -15px rgba(9, 14, 26, 0.42);
+      box-shadow: 0 28px 60px -15px rgba(9, 14, 26, 0.35);
       overflow: hidden;
       width: 100%;
+      margin-bottom: 40px;
     }
 
     .console-top {
@@ -354,7 +592,7 @@
       border: 1px solid rgba(148, 163, 184, 0.12);
       border-radius: 10px;
       padding: 9px 6px;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.18s ease;
@@ -399,7 +637,7 @@
 
     .step-tag.out { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; }
 
-    .step-text { font-size: 0.84rem; color: #e2e8f0; line-height: 1.45; min-width: 0; }
+    .step-text { font-size: 0.86rem; color: #e2e8f0; line-height: 1.45; min-width: 0; }
     .step-text code {
       font-family: var(--font-mono);
       font-size: 0.78rem;
@@ -716,7 +954,6 @@
 
     /* Responsive */
     @media (max-width: 960px) {
-      .hero-grid,
       .workflow-row,
       .workflow-row.reverse,
       .persona-banner,
@@ -727,6 +964,10 @@
       .proof-grid { grid-template-columns: repeat(2, 1fr); }
       .bento-span-4, .bento-span-3, .bento-span-2 { grid-column: span 6; }
       .nav-links { display: none; }
+      .device-cluster { min-height: 410px; }
+      .device-mac { width: 80%; }
+      .device-ipad { width: 33%; left: -4px; }
+      .device-iphone { width: 24%; right: -4px; }
     }
 
     @media (max-width: 600px) {
@@ -736,7 +977,7 @@
       .brand img { width: 30px; height: 30px; }
       .nav-cta-desktop { display: none; }
       .nav-cta-mobile { display: inline-flex; padding: 8px 14px; font-size: 0.82rem; }
-      .hero { padding: 48px 0 56px; }
+      .hero { padding: 44px 0 56px; }
       .hero-cta .btn { width: 100%; }
       section { padding: 56px 0; }
       .workflow-row { padding: 18px; gap: 20px; border-radius: 18px; }
@@ -746,6 +987,20 @@
       .console-metrics { grid-template-columns: 1fr; }
       .copilot-caption { padding: 18px; }
       .copilot-caption .btn { width: 100%; }
+
+      /* Mobile Device Cluster Layout */
+      .device-cluster {
+        min-height: 290px;
+        padding: 12px 0 28px;
+      }
+      .device-mac { width: 92%; }
+      .mac-lid { padding: 7px 7px 8px; border-radius: 12px 12px 4px 4px; }
+      .mac-base { height: 10px; }
+      .device-ipad { width: 36%; padding: 5px; border-radius: 13px; bottom: 2px; left: 0; }
+      .ipad-screen { border-radius: 8px; }
+      .device-iphone { width: 28%; padding: 4px; border-radius: 18px; bottom: 0; right: 0; }
+      .iphone-screen { border-radius: 14px; }
+      .device-label { font-size: 0.56rem; padding: 2px 7px; top: -10px; }
     }
   </style>
 </head>
@@ -770,39 +1025,41 @@
       </nav>
       <div class="nav-actions">
         <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn btn-primary nav-cta-desktop">
-          Mac App Store · $14.99
+          App Store · Mac &amp; iOS
         </a>
         <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn btn-primary nav-cta-mobile">
-          Get · $14.99
+          Get App
         </a>
       </div>
     </div>
   </header>
 
-  <!-- Hero -->
+  <!-- Hero: iPhone + iPad + Mac Launch Showcase -->
   <section class="hero grid-bg">
-    <div class="container hero-grid">
-      <div>
+    <div class="container">
+      <div class="hero-center">
         <div class="status-strip">
-          <span class="status-badge live">
+          <span class="status-badge ios-launch">
             <span class="pulse-dot"></span>
-            v2.3 · New UI & Smart File Search
+            NOW LIVE · iPhone &amp; iPad App Released!
           </span>
-          <span class="status-badge">iPhone / iPad App in Apple Review</span>
+          <span class="status-badge live">
+            v2.3 · Mac, iPhone &amp; iPad
+          </span>
         </div>
 
         <h1>
-          Automate Real Office Work.<br />
-          Keep <span class="underline-accent">Every File</span> on Your Mac.
+          Finally on <span class="underline-accent">iPhone, iPad &amp; Mac.</span><br />
+          100% Offline Local AI.
         </h1>
 
         <p class="lead">
-          CaptainLocalAI is more than a private chat window. It turns meetings into finished Word/Excel minutes, drafts work reports from your actual file edits, searches your Mac folders by meaning, and tidies messy Downloads—100% offline, with zero subscriptions.
+          CaptainLocalAI for iOS &amp; iPadOS is officially here! Run open-weight LLMs directly on your iPhone, iPad, or Apple Silicon Mac—or connect your iPhone &amp; iPad straight to your home Mac's massive local models via Remote Mac Bridge. Zero cloud uploads. Zero subscriptions.
         </p>
 
         <div class="hero-cta">
           <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn btn-accent">
-            Download on Mac App Store ($14.99)
+            Download on App Store (Mac · iPhone · iPad)
           </a>
           <a href="use-cases.html" class="btn btn-ghost">
             See Real-World Use Cases →
@@ -816,7 +1073,7 @@
           </span>
           <span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
-            Apple Silicon (M1–M4+)
+            Apple Silicon (Mac · iPad · iPhone)
           </span>
           <span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -825,56 +1082,48 @@
         </div>
       </div>
 
-      <!-- Interactive Local Automation Console -->
-      <div class="console-card">
-        <div class="console-top">
-          <div class="traffic-lights">
-            <i style="background:#ef4444"></i>
-            <i style="background:#f59e0b"></i>
-            <i style="background:#10b981"></i>
-          </div>
-          <div class="telemetry-pill">
-            <span class="pulse-dot"></span>
-            0 BYTES SENT TO CLOUD
-          </div>
-        </div>
-
-        <div class="console-tabs" role="tablist" aria-label="Workflow Preview">
-          <button class="console-tab active" data-tab="minutes">Minutes</button>
-          <button class="console-tab" data-tab="reports">Work Log</button>
-          <button class="console-tab" data-tab="search">File Search</button>
-          <button class="console-tab" data-tab="organizer">Organizer</button>
-        </div>
-
-        <div class="console-body" id="console-body">
-          <div class="pipeline-step">
-            <span class="step-tag">INPUT</span>
-            <div class="step-text">Live mic audio or imported <code>.m4a</code> / <code>.mp4</code> meeting recording (transcribed locally on Mac).</div>
-          </div>
-          <div class="pipeline-step">
-            <span class="step-tag">LOCAL AI</span>
-            <div class="step-text">Pulls out agenda items, decisions, owners, and deadlines using your Mac's own chip.</div>
-          </div>
-          <div class="pipeline-step">
-            <span class="step-tag out">OUTPUT</span>
-            <div class="step-text">Fills straight into formatted <code>.docx</code>, <code>.xlsx</code>, or your company's custom template.</div>
-          </div>
-
-          <div class="console-metrics">
-            <div class="metric-box">
-              <div class="metric-label">Cloud Upload</div>
-              <div class="metric-val green">0 KB</div>
+      <!-- 3-Device Layered Mockup Stage -->
+      <div class="ecosystem-stage">
+        <div class="device-cluster">
+          <!-- Left-Front: iPad Air -->
+          <div class="device-ipad">
+            <span class="device-label new-badge">iPadOS · New</span>
+            <div class="ipad-screen">
+              <img id="stage-ipad-img" src="ipad-notebook.png" alt="CaptainLocalAI on iPad showing Notebook Mode and Reference Page Capture" />
             </div>
-            <div class="metric-box">
-              <div class="metric-label">Export Format</div>
-              <div class="metric-val">Word / Excel</div>
+          </div>
+
+          <!-- Center-Back: MacBook -->
+          <div class="device-mac">
+            <span class="device-label">macOS · Host &amp; Desktop</span>
+            <div class="mac-lid">
+              <div class="mac-camera"></div>
+              <div class="mac-screen">
+                <img id="stage-mac-img" src="20.jpg" alt="CaptainLocalAI on Mac showing Notebook Mode and Workspace Search" />
+              </div>
             </div>
-            <div class="metric-box">
-              <div class="metric-label">Monthly Fee</div>
-              <div class="metric-val">$0 / mo</div>
+            <div class="mac-base"></div>
+          </div>
+
+          <!-- Right-Front: iPhone Pro -->
+          <div class="device-iphone">
+            <span class="device-label new-badge">iOS · New</span>
+            <div class="iphone-screen">
+              <img id="stage-iphone-img" src="iphone-organizer.png" alt="CaptainLocalAI on iPhone connected to MacBook Air organizing Downloads" />
             </div>
           </div>
         </div>
+
+        <!-- Interactive Device Screen Switcher -->
+        <div class="stage-switcher" role="tablist" aria-label="Switch Device Preview">
+          <button class="stage-btn active" data-scene="ecosystem">Mac + iPad + iPhone</button>
+          <button class="stage-btn" data-scene="organizer">Smart Organizer</button>
+          <button class="stage-btn" data-scene="minutes">Meeting Minutes</button>
+          <button class="stage-btn" data-scene="crew">Crew Talk</button>
+        </div>
+        <p class="stage-caption" id="stage-caption">
+          Run locally on your Mac, iPad, or iPhone—or pair your iPhone/iPad directly with your Mac over private Wi-Fi/VPN.
+        </p>
       </div>
     </div>
   </section>
@@ -887,7 +1136,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
         <div>
-          <strong>Nothing Leaves Your Mac</strong>
+          <strong>Nothing Leaves Your Devices</strong>
           <span>Turn off Wi-Fi and keep working</span>
         </div>
       </div>
@@ -897,7 +1146,7 @@
         </div>
         <div>
           <strong>Real Office Files</strong>
-          <span>Exports .docx & .xlsx directly</span>
+          <span>Exports .docx &amp; .xlsx directly</span>
         </div>
       </div>
       <div class="proof-item">
@@ -905,8 +1154,8 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
         </div>
         <div>
-          <strong>Native Mac App</strong>
-          <span>Built directly on Swift & Apple MLX</span>
+          <strong>Native Apple Silicon</strong>
+          <span>Built directly on Swift &amp; Apple MLX</span>
         </div>
       </div>
       <div class="proof-item">
@@ -930,6 +1179,58 @@
         <p>Chatting with an AI is just the start. CaptainLocalAI connects directly to your local documents, recordings, and folders to produce finished files.</p>
       </div>
 
+      <!-- Interactive Local Automation Console -->
+      <div class="console-card reveal">
+        <div class="console-top">
+          <div class="traffic-lights">
+            <i style="background:#ef4444"></i>
+            <i style="background:#f59e0b"></i>
+            <i style="background:#10b981"></i>
+          </div>
+          <div class="telemetry-pill">
+            <span class="pulse-dot"></span>
+            0 BYTES SENT TO CLOUD
+          </div>
+        </div>
+
+        <div class="console-tabs" role="tablist" aria-label="Workflow Preview">
+          <button class="console-tab active" data-tab="minutes">Minutes</button>
+          <button class="console-tab" data-tab="reports">Work Log</button>
+          <button class="console-tab" data-tab="search">File Search</button>
+          <button class="console-tab" data-tab="organizer">Organizer</button>
+        </div>
+
+        <div class="console-body" id="console-body">
+          <div class="pipeline-step">
+            <span class="step-tag">INPUT</span>
+            <div class="step-text">Live mic audio or imported <code>.m4a</code> / <code>.mp4</code> meeting recording (transcribed locally on your device).</div>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-tag">LOCAL AI</span>
+            <div class="step-text">Pulls out agenda items, decisions, owners, and deadlines using your Apple Silicon chip.</div>
+          </div>
+          <div class="pipeline-step">
+            <span class="step-tag out">OUTPUT</span>
+            <div class="step-text">Fills straight into formatted <code>.docx</code>, <code>.xlsx</code>, or your company's custom template.</div>
+          </div>
+
+          <div class="console-metrics">
+            <div class="metric-box">
+              <div class="metric-label">Cloud Upload</div>
+              <div class="metric-val green">0 KB</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Export Format</div>
+              <div class="metric-val">Word / Excel</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Monthly Fee</div>
+              <div class="metric-val">$0 / mo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="workflow-list">
         <!-- 1. Meeting Minutes -->
         <article class="workflow-row reveal">
@@ -940,7 +1241,7 @@
             <span class="workflow-tag">01 · Local Speech + Word/Excel Export</span>
             <h3>Meeting Minutes Studio</h3>
             <p>
-              Record live meetings or drop in an audio/video file. Your Mac transcribes everything locally and turns messy discussions into clean, structured minutes ready to send.
+              Record live meetings on Mac, iPhone, or iPad—or drop in an audio/video file. Your device transcribes everything locally and turns messy discussions into clean, structured minutes ready to send.
             </p>
             <ul class="check-list">
               <li>
@@ -994,9 +1295,9 @@
           </div>
           <div class="workflow-content">
             <span class="workflow-tag">03 · Deep Local Document Search (RAG)</span>
-            <h3>Notebook Mode &amp; Cross-Folder Mac Search</h3>
+            <h3>Notebook Mode &amp; Cross-Folder Search</h3>
             <p>
-              Pin contracts, manuals, or research PDFs to a chat for instant answers with page previews—or turn on Docs Search to find exact facts buried across your Mac folders.
+              Pin contracts, manuals, or research PDFs to a chat for instant answers with page previews—or turn on Docs Search to find exact facts buried across your folders.
             </p>
             <ul class="check-list">
               <li>
@@ -1024,7 +1325,7 @@
             <span class="workflow-tag">04 · Content-Aware Sorting + Safety Locks</span>
             <h3>Smart File Placement for Messy Folders</h3>
             <p>
-              Instead of dumping everything into generic "PDFs" or "Images" buckets, CaptainLocalAI reads what's inside each file, matches it against your existing Mac folders, and puts it right where it belongs.
+              Instead of dumping everything into generic "PDFs" or "Images" buckets, CaptainLocalAI reads what's inside each file, matches it against your existing folders, and puts it right where it belongs—even triggered remotely from your iPhone.
             </p>
             <ul class="check-list">
               <li>
@@ -1087,7 +1388,7 @@
       <div class="section-head center reveal">
         <span class="eyebrow">Under the Hood</span>
         <h2>Serious Apple Silicon Tech—Zero Terminal Setup</h2>
-        <p>Power-user local AI capabilities wrapped in a clean macOS Menu Bar and Window app.</p>
+        <p>Power-user local AI capabilities wrapped in native macOS, iOS, and iPadOS apps.</p>
       </div>
 
       <div class="bento-grid reveal">
@@ -1096,9 +1397,9 @@
             <div class="bento-icon">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             </div>
-            <h3>Private Mac-to-Mac &amp; Mobile Bridge</h3>
+            <h3>Private Mac ⇄ iPhone &amp; iPad Bridge (Now Live!)</h3>
             <p>
-              Leave a high-RAM Mac Studio or MacBook Pro running big 32B–122B models at home or the office, and connect securely from a lighter MacBook Air—or our upcoming iPhone/iPad app (currently in Apple review)—over local Wi-Fi or Tailscale VPN (with device approval on your host Mac).
+              Leave a high-RAM Mac Studio or MacBook Pro running big 32B–122B models at home or the office, and connect securely from your iPhone, iPad, or lighter MacBook Air via instant QR code pairing over local Wi-Fi or Tailscale VPN—with explicit device approval on your host Mac.
             </p>
           </div>
         </div>
@@ -1134,7 +1435,7 @@
             </div>
             <h3>1-Click RAM Auto-Setup</h3>
             <p>
-              Detects your Mac's memory (8GB to 128GB+) and recommends the best Qwen 3.5, Gemma 4, DeepSeek-R1, or MiniCPM model automatically.
+              Detects your device's memory and recommends the best Qwen 3.5, Gemma 4, DeepSeek-R1, or MiniCPM model automatically.
             </p>
           </div>
         </div>
@@ -1157,7 +1458,7 @@
         <img src="25.jpg" alt="CaptainLocalAI Menu Bar, Window Mode, Code Reasoning, and Crew Talk" />
         <div class="copilot-caption">
           <div>
-            <strong style="font-size:1.05rem; display:block;">Menu Bar, Full Window &amp; Crew Talk—Unified in v2.3</strong>
+            <strong style="font-size:1.05rem; display:block;">Menu Bar, Full Window &amp; Crew Talk—Unified Across Apple Devices</strong>
             <span style="font-size:0.9rem; color:var(--ink-secondary);">Switch seamlessly between code debugging, optional live web lookup, and offline coffee-break chats with Johnny &amp; Meowlin.</span>
           </div>
           <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn btn-primary">
@@ -1182,13 +1483,13 @@
           <img src="27.jpg" alt="CaptainLocalAI $14.99 one-time vs $240/year cloud subscriptions" />
           <div class="price-row">
             <span class="price-big">$14.99</span>
-            <span class="price-sub">One-time purchase on Mac App Store</span>
+            <span class="price-sub">One-time purchase on the App Store</span>
           </div>
           <p style="font-size:0.92rem; color:var(--ink-secondary); margin-bottom:20px;">
-            Most cloud AI plans cost <strong>$20/month ($240/year)</strong>. CaptainLocalAI runs on the Mac you already own—no monthly fees, no per-seat billing, and no usage caps.
+            Most cloud AI plans cost <strong>$20/month ($240/year)</strong>. CaptainLocalAI runs on the Apple devices you already own—no monthly fees, no per-seat billing, and no usage caps.
           </p>
           <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener" class="btn btn-accent" style="width:100%;">
-            Purchase on Mac App Store
+            Download on App Store (Mac · iPhone · iPad)
           </a>
         </div>
 
@@ -1197,24 +1498,24 @@
             <span class="eyebrow">Independent &amp; Self-Funded</span>
             <h3>Zero VC Pressure. Zero Tracking. Zero Lock-In.</h3>
             <p>
-              CaptainLocalAI is built as a <strong>100% self-funded, independent macOS app</strong>—no venture capital investors, no corporate ad trackers, and no cloud account required.
+              CaptainLocalAI is built as a <strong>100% self-funded, independent Apple app</strong>—no venture capital investors, no corporate ad trackers, and no cloud account required.
             </p>
             <p>
-              Because there is no remote server bill to keep paying, the app is designed to keep working on your Mac for years—even if you never connect it to the internet.
+              Because there is no remote server bill to keep paying, the app is designed to keep working on your Mac, iPhone, and iPad for years—even if you never connect to the internet.
             </p>
           </div>
 
           <div class="principle-grid">
             <div class="principle-item">
               <strong>10+ Shipped Updates</strong>
-              <span>Steadily improved through v2.3 with major search &amp; UI upgrades.</span>
+              <span>Steadily improved through v2.3, now expanding natively to iPhone &amp; iPad.</span>
             </div>
             <div class="principle-item">
               <strong>Zero Server Dependency</strong>
               <span>No cloud backend means the app never breaks from API shutdowns.</span>
             </div>
             <div class="principle-item">
-              <strong>Native Mac Engineering</strong>
+              <strong>Native Apple Engineering</strong>
               <span>Built directly in Swift &amp; Apple MLX—no bloated web wrappers.</span>
             </div>
             <div class="principle-item">
@@ -1233,7 +1534,7 @@
       <div class="section-head center reveal">
         <span class="eyebrow">Honest Answers</span>
         <h2>Frequently Asked Questions</h2>
-        <p>Straightforward answers about what local AI can do, Mac specs, and privacy.</p>
+        <p>Straightforward answers about what local AI can do, Apple device specs, and privacy.</p>
       </div>
 
       <div class="faq-list reveal">
@@ -1256,7 +1557,7 @@
               Ollama and LM Studio are great for developers who just want to run raw models—and you can import Hugging Face MLX models into CaptainLocalAI too.
             </p>
             <p>
-              <strong>CaptainLocalAI is a ready-to-use productivity suite:</strong> 1-click RAM-based setup, deep folder search with PDF page previews, smart file sorting with safety locks and Undo, offline Meeting Minutes to Word/Excel templates, auto Work Reports from file edits, and a private Mac-to-Mac/iOS bridge.
+              <strong>CaptainLocalAI is a ready-to-use productivity suite:</strong> 1-click RAM-based setup, deep folder search with PDF page previews, smart file sorting with safety locks and Undo, offline Meeting Minutes to Word/Excel templates, auto Work Reports from file edits, and a private Mac ⇄ iPhone/iPad bridge.
             </p>
           </div>
         </details>
@@ -1265,16 +1566,19 @@
           <summary>Will the app keep working long-term without a subscription?</summary>
           <div class="faq-answer">
             <p>
-              Yes. Since launch, CaptainLocalAI has shipped <strong>over 10 App Store updates</strong> through v2.3. Because everything runs on your own Apple Silicon Mac, there are no server bills that could ever force a shutdown.
+              Yes. Since launch, CaptainLocalAI has shipped <strong>over 10 App Store updates</strong> through v2.3. Because everything runs on your own Apple Silicon hardware, there are no server bills that could ever force a shutdown.
             </p>
           </div>
         </details>
 
         <details class="faq-item">
-          <summary>What Mac do I need?</summary>
+          <summary>What Mac, iPhone, or iPad do I need?</summary>
           <div class="faq-answer">
             <p>
-              Any <strong>Apple Silicon Mac (M1 / M2 / M3 / M4 or newer)</strong>. Works on <strong>8GB RAM</strong> with lightweight models, runs smoothly on <strong>16GB</strong>, and unlocks larger 9B–122B models on <strong>24GB+</strong>.
+              <strong>Mac:</strong> Any Apple Silicon Mac (M1 / M2 / M3 / M4 or newer). Works on 8GB RAM with lightweight models, runs smoothly on 16GB, and unlocks larger 9B–122B models on 24GB+.
+            </p>
+            <p>
+              <strong>iPhone &amp; iPad:</strong> Runs lightweight models on-device completely offline (8GB+ RAM recommended for larger models), or pairs via QR code with your Mac host server to tap into full desktop-class models from anywhere.
             </p>
           </div>
         </details>
@@ -1290,7 +1594,7 @@
       </div>
       <div class="footer-links">
         <a href="use-cases.html">Use Cases</a>
-        <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener">Mac App Store</a>
+        <a href="https://apps.apple.com/us/app/captainlocalai/id6780488064" target="_blank" rel="noopener">App Store</a>
         <a href="https://discord.gg/PJ9bGPBrsb" target="_blank" rel="noopener">Discord Support</a>
         <a href="#faq">FAQ</a>
       </div>
@@ -1298,11 +1602,69 @@
   </footer>
 
   <script>
+    // 1. Hero 3-Device Showcase Switcher
+    const stageScenes = {
+      ecosystem: {
+        mac: "20.jpg",
+        ipad: "ipad-notebook.png",
+        iphone: "iphone-organizer.png",
+        caption: "Run locally on your Mac, iPad, or iPhone—or pair your iPhone/iPad directly with your Mac over private Wi-Fi/VPN."
+      },
+      organizer: {
+        mac: "15.jpg",
+        ipad: "ipad-organizer.png",
+        iphone: "iphone-organizer.png",
+        caption: "Content-aware file sorting on Mac, iPad, and iPhone—trigger Mac Downloads cleanup right from your pocket."
+      },
+      minutes: {
+        mac: "10.jpg",
+        ipad: "ipad-minutes.png",
+        iphone: "iphone-minutes.png",
+        caption: "Record meetings completely offline on any Apple device and export structured Word & Excel minutes."
+      },
+      crew: {
+        mac: "25.jpg",
+        ipad: "ipad-crew.png",
+        iphone: "iphone-crew.png",
+        caption: "Take a break with Johnny & Meowlin in Crew Talk—complete with voice synthesis and 3-choice trivia quizzes."
+      }
+    };
+
+    const macImg = document.getElementById("stage-mac-img");
+    const ipadImg = document.getElementById("stage-ipad-img");
+    const iphoneImg = document.getElementById("stage-iphone-img");
+    const stageCaption = document.getElementById("stage-caption");
+    const stageButtons = document.querySelectorAll(".stage-btn");
+
+    stageButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const scene = stageScenes[btn.dataset.scene];
+        if (!scene) return;
+        stageButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        macImg.style.opacity = "0.25";
+        ipadImg.style.opacity = "0.25";
+        iphoneImg.style.opacity = "0.25";
+
+        setTimeout(() => {
+          macImg.src = scene.mac;
+          ipadImg.src = scene.ipad;
+          iphoneImg.src = scene.iphone;
+          stageCaption.textContent = scene.caption;
+          macImg.style.opacity = "1";
+          ipadImg.style.opacity = "1";
+          iphoneImg.style.opacity = "1";
+        }, 160);
+      });
+    });
+
+    // 2. Interactive Workflow Console
     const workflowData = {
       minutes: {
         steps: [
-          { tag: "INPUT", out: false, text: "Live mic audio or imported <code>.m4a</code> / <code>.mp4</code> meeting recording (transcribed locally on Mac)." },
-          { tag: "LOCAL AI", out: false, text: "Pulls out agenda items, decisions, owners, and deadlines using your Mac's own chip." },
+          { tag: "INPUT", out: false, text: "Live mic audio or imported <code>.m4a</code> / <code>.mp4</code> meeting recording (transcribed locally on your device)." },
+          { tag: "LOCAL AI", out: false, text: "Pulls out agenda items, decisions, owners, and deadlines using your Apple Silicon chip." },
           { tag: "OUTPUT", out: true, text: "Fills straight into formatted <code>.docx</code>, <code>.xlsx</code>, or your company's custom template." }
         ],
         metrics: [
@@ -1380,6 +1742,7 @@
       });
     });
 
+    // 3. Scroll Reveal
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
